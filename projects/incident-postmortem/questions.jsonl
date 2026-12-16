@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "What was the root cause of incident INC-441?", "label": "incident_analysis", "difficulty": "easy"}
+{"id": "Q02", "question": "Build a timeline for the payment outage", "label": "incident_analysis", "difficulty": "easy"}
+{"id": "Q03", "question": "Which alert fired first during the outage?", "label": "incident_analysis", "difficulty": "easy"}
+{"id": "Q04", "question": "Summarise the logs from 02:00 to 02:30", "label": "incident_analysis", "difficulty": "easy"}
+{"id": "Q05", "question": "Why did checkout latency spike on Friday?", "label": "incident_analysis", "difficulty": "easy"}
+{"id": "Q06", "question": "Draft the RCA for INC-502", "label": "incident_analysis", "difficulty": "easy"}
+{"id": "Q07", "question": "Was the incident caused by the last fix?", "label": "incident_analysis", "difficulty": "hard"}
+{"id": "Q08", "question": "Which action items from INC-441 are still open?", "label": "fix_tracking", "difficulty": "easy"}
+{"id": "Q09", "question": "Create a Jira ticket for the DB connection fix", "label": "fix_tracking", "difficulty": "easy"}
+{"id": "Q10", "question": "Who is the owner of the retry fix?", "label": "fix_tracking", "difficulty": "easy"}
+{"id": "Q11", "question": "List follow-up tasks due this week", "label": "fix_tracking", "difficulty": "easy"}
+{"id": "Q12", "question": "Mark the cache fix ticket as done", "label": "fix_tracking", "difficulty": "easy"}
+{"id": "Q13", "question": "Which fixes missed their due date?", "label": "fix_tracking", "difficulty": "easy"}
+{"id": "Q14", "question": "Open tickets for every action item in the RCA", "label": "fix_tracking", "difficulty": "hard"}
+{"id": "Q15", "question": "Who owns the follow-up from the outage review?", "label": "fix_tracking", "difficulty": "hard"}
+{"id": "Q16", "question": "Order coffee for the war room", "label": "other", "difficulty": "easy"}
+{"id": "Q17", "question": "What is the meaning of life?", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "Recommend a podcast", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "How do I make tea?", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "Do the logs show the alert that the fix ticket mentions?", "label": "incident_analysis", "difficulty": "hard"}

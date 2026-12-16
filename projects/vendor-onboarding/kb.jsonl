@@ -1,0 +1,5 @@
+{"id": "KB01", "title": "KYC list", "text": "Vendors must submit PAN, GST certificate, company registration and a cancelled cheque or bank letter."}
+{"id": "KB02", "title": "Sanctions screening", "text": "Every vendor is screened against the OFAC, UN and EU lists before activation."}
+{"id": "KB03", "title": "Activation", "text": "Only a procurement manager can activate a vendor in the ERP after KYC and screening pass."}
+{"id": "KB04", "title": "Pending SLA", "text": "Onboarding should finish within 5 working days of the last document."}
+{"id": "KB05", "title": "Expiry", "text": "Certificates older than 3 years must be renewed before activation."}

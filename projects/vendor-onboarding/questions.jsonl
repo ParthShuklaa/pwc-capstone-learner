@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "Is the PAN of Zenith Traders valid?", "label": "kyc_check", "difficulty": "easy"}
+{"id": "Q02", "question": "Check the GST certificate for vendor V-118", "label": "kyc_check", "difficulty": "easy"}
+{"id": "Q03", "question": "Does Lumen Corp appear on any sanctions list?", "label": "kyc_check", "difficulty": "easy"}
+{"id": "Q04", "question": "Is the registration certificate expired for Kappa Ltd?", "label": "kyc_check", "difficulty": "easy"}
+{"id": "Q05", "question": "Verify the bank letter for vendor V-301", "label": "kyc_check", "difficulty": "easy"}
+{"id": "Q06", "question": "Which KYC documents are missing for Orbit Foods?", "label": "kyc_check", "difficulty": "easy"}
+{"id": "Q07", "question": "Is the KYC complete enough to approve onboarding?", "label": "kyc_check", "difficulty": "hard"}
+{"id": "Q08", "question": "What is the onboarding status of Zenith Traders?", "label": "onboarding_status", "difficulty": "easy"}
+{"id": "Q09", "question": "Which vendors are pending approval?", "label": "onboarding_status", "difficulty": "easy"}
+{"id": "Q10", "question": "Has vendor V-220 been created in the ERP?", "label": "onboarding_status", "difficulty": "easy"}
+{"id": "Q11", "question": "Activate vendor code for Lumen Corp", "label": "onboarding_status", "difficulty": "easy"}
+{"id": "Q12", "question": "How long has Orbit Foods been pending?", "label": "onboarding_status", "difficulty": "easy"}
+{"id": "Q13", "question": "Who approved the onboarding of Kappa Ltd?", "label": "onboarding_status", "difficulty": "easy"}
+{"id": "Q14", "question": "Can we activate the vendor in ERP after the GST check?", "label": "onboarding_status", "difficulty": "hard"}
+{"id": "Q15", "question": "Is the status pending because of a sanction hit?", "label": "onboarding_status", "difficulty": "hard"}
+{"id": "Q16", "question": "Suggest a team outing place", "label": "other", "difficulty": "easy"}
+{"id": "Q17", "question": "Convert 100 USD to INR", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "What is a good name for my dog?", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "Write a haiku about rain", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "Does the PAN mismatch block the ERP activation?", "label": "kyc_check", "difficulty": "hard"}

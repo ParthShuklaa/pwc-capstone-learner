@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "I forgot my password", "label": "access_issue", "difficulty": "easy"}
+{"id": "Q02", "question": "My account is locked after 3 tries", "label": "access_issue", "difficulty": "easy"}
+{"id": "Q03", "question": "I cannot connect to the VPN from home", "label": "access_issue", "difficulty": "easy"}
+{"id": "Q04", "question": "Please give me access to the finance share", "label": "access_issue", "difficulty": "easy"}
+{"id": "Q05", "question": "My MFA app stopped showing codes", "label": "access_issue", "difficulty": "easy"}
+{"id": "Q06", "question": "Reset my login for SAP", "label": "access_issue", "difficulty": "easy"}
+{"id": "Q07", "question": "VPN login gives an error after the update", "label": "access_issue", "difficulty": "hard"}
+{"id": "Q08", "question": "Outlook is down for the whole floor", "label": "incident", "difficulty": "easy"}
+{"id": "Q09", "question": "The printer on level 4 is not working", "label": "incident", "difficulty": "easy"}
+{"id": "Q10", "question": "Teams keeps crashing on my laptop", "label": "incident", "difficulty": "easy"}
+{"id": "Q11", "question": "The intranet is very slow today", "label": "incident", "difficulty": "easy"}
+{"id": "Q12", "question": "I get error 500 on the HR portal", "label": "incident", "difficulty": "easy"}
+{"id": "Q13", "question": "Is there an outage on the CRM?", "label": "incident", "difficulty": "easy"}
+{"id": "Q14", "question": "The app crashes when I reset my password", "label": "incident", "difficulty": "hard"}
+{"id": "Q15", "question": "Access to the portal is slow and shows an error", "label": "incident", "difficulty": "hard"}
+{"id": "Q16", "question": "Where is the cafeteria?", "label": "other", "difficulty": "easy"}
+{"id": "Q17", "question": "Recommend a good book", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "What is the leave policy?", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "Tell me a joke", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "I am locked out and the system is down", "label": "access_issue", "difficulty": "hard"}

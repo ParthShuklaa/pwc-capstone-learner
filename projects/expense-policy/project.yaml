@@ -1,0 +1,37 @@
+# Project pack: Expense Policy Checker
+# Values marked CHANGE: are yours to tune during the week. Everything else is shared by all capstones.
+id: expense-policy
+name: Expense Policy Checker
+summary: Reviews expense claims against the travel and expense policy before approval.
+
+roles:                      # the same two roles in every capstone; titles are domain-specific
+  analyst:
+    title: Expense reviewer
+    can: [ask, run_check, view_trace]
+  manager:
+    title: Expense approver
+    can: [ask, run_check, view_trace, approve]
+
+labels:                     # SLM labels for the router. Keywords are used only by the mock SLM.
+  claim_review: ["claim", "receipt", "reimburse", "hotel", "taxi", "meal", "bill"]
+  policy_question: ["policy", "allowed", "limit", "eligible", "rule", "per diem", "entitle"]
+  other: []
+
+router:
+  confidence_threshold: 0.75   # CHANGE on Day 2 after your comparison (reports/day2_comparison.csv)
+
+risky_action: decide_claim     # the one write action that needs manager approval (Day 3)
+tools:                      # Day 3: the agent's tools; the last one is the risky action
+  - search_policy
+  - get_claim
+  - check_limits
+  - decide_claim
+
+pii_fields: ["employee_id", "bank_account"]   # CHANGE on Day 4: fields redacted from traces
+
+limits:
+  max_turns: 8              # CHANGE on Day 5
+  token_budget: 20000       # CHANGE on Day 5
+
+eval:
+  pass_threshold: 0.8       # CHANGE on Day 4: CI gate fails below this score

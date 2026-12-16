@@ -1,0 +1,5 @@
+{"id": "KB01", "title": "Idle rule", "text": "A VM is idle when average CPU is under 5% for 14 days."}
+{"id": "KB02", "title": "Budget", "text": "The platform budget is USD 40,000 per month across all subscriptions."}
+{"id": "KB03", "title": "Change policy", "text": "Production resources can be resized or stopped only with platform owner approval."}
+{"id": "KB04", "title": "Tagging", "text": "Every resource must carry owner, cost-centre and environment tags."}
+{"id": "KB05", "title": "Reserved instances", "text": "Reserved instances cover steady production VMs and save up to 40% over pay-as-you-go."}

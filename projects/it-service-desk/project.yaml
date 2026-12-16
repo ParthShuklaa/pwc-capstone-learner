@@ -1,0 +1,37 @@
+# Project pack: IT Service Desk Triage
+# Values marked CHANGE: are yours to tune during the week. Everything else is shared by all capstones.
+id: it-service-desk
+name: IT Service Desk Triage
+summary: Diagnoses IT tickets from a knowledge base and proposes access resets or reassignment.
+
+roles:                      # the same two roles in every capstone; titles are domain-specific
+  analyst:
+    title: Service desk agent
+    can: [ask, run_check, view_trace]
+  manager:
+    title: Service desk lead
+    can: [ask, run_check, view_trace, approve]
+
+labels:                     # SLM labels for the router. Keywords are used only by the mock SLM.
+  access_issue: ["password", "login", "access", "locked", "vpn", "mfa", "reset"]
+  incident: ["down", "error", "crash", "outage", "slow", "not working", "printer"]
+  other: []
+
+router:
+  confidence_threshold: 0.75   # CHANGE on Day 2 after your comparison (reports/day2_comparison.csv)
+
+risky_action: reset_access     # the one write action that needs manager approval (Day 3)
+tools:                      # Day 3: the agent's tools; the last one is the risky action
+  - search_kb
+  - get_ticket
+  - check_user
+  - reset_access
+
+pii_fields: ["employee_email", "phone_number"]   # CHANGE on Day 4: fields redacted from traces
+
+limits:
+  max_turns: 8              # CHANGE on Day 5
+  token_budget: 20000       # CHANGE on Day 5
+
+eval:
+  pass_threshold: 0.8       # CHANGE on Day 4: CI gate fails below this score

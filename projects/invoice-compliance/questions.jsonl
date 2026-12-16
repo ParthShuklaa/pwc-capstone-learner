@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "Does invoice INV-1042 match the billed quantity?", "label": "invoice_check", "difficulty": "easy"}
+{"id": "Q02", "question": "Was vendor Orion overcharged on the last invoice?", "label": "invoice_check", "difficulty": "easy"}
+{"id": "Q03", "question": "Show the payment status of invoice INV-2210", "label": "invoice_check", "difficulty": "easy"}
+{"id": "Q04", "question": "Is the amount on INV-3301 higher than last month?", "label": "invoice_check", "difficulty": "easy"}
+{"id": "Q05", "question": "Which invoices from Apex were billed twice?", "label": "invoice_check", "difficulty": "easy"}
+{"id": "Q06", "question": "Check the quantity on invoice INV-0987", "label": "invoice_check", "difficulty": "easy"}
+{"id": "Q07", "question": "Does the invoice amount follow the rate in the contract?", "label": "invoice_check", "difficulty": "hard"}
+{"id": "Q08", "question": "When does the Apex contract expire?", "label": "contract_question", "difficulty": "easy"}
+{"id": "Q09", "question": "What penalty applies for late delivery under the agreement?", "label": "contract_question", "difficulty": "easy"}
+{"id": "Q10", "question": "Is there a renewal clause in the Orion contract?", "label": "contract_question", "difficulty": "easy"}
+{"id": "Q11", "question": "What SLA did we agree with Nimbus Logistics?", "label": "contract_question", "difficulty": "easy"}
+{"id": "Q12", "question": "Which clause covers termination for convenience?", "label": "contract_question", "difficulty": "easy"}
+{"id": "Q13", "question": "Does the agreement allow price increases each year?", "label": "contract_question", "difficulty": "easy"}
+{"id": "Q14", "question": "Can we withhold payment under the penalty clause of the contract?", "label": "contract_question", "difficulty": "hard"}
+{"id": "Q15", "question": "Is the overcharge allowed by any clause in the agreement?", "label": "contract_question", "difficulty": "hard"}
+{"id": "Q16", "question": "What is the weather in Mumbai today?", "label": "other", "difficulty": "easy"}
+{"id": "Q17", "question": "Book a meeting room for Friday", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "Who won the cricket match yesterday?", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "Write a birthday message for my colleague", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "Does the invoice match the contract and the SLA terms?", "label": "invoice_check", "difficulty": "hard"}

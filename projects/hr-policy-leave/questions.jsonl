@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "Apply for casual leave next Monday", "label": "leave_request", "difficulty": "easy"}
+{"id": "Q02", "question": "How many sick days do I have left?", "label": "leave_request", "difficulty": "easy"}
+{"id": "Q03", "question": "I want 5 days off in January", "label": "leave_request", "difficulty": "easy"}
+{"id": "Q04", "question": "What is my vacation balance?", "label": "leave_request", "difficulty": "easy"}
+{"id": "Q05", "question": "Cancel my leave on 24 December", "label": "leave_request", "difficulty": "easy"}
+{"id": "Q06", "question": "Apply for half-day leave tomorrow", "label": "leave_request", "difficulty": "easy"}
+{"id": "Q07", "question": "Can I apply for leave during my notice period?", "label": "leave_request", "difficulty": "hard"}
+{"id": "Q08", "question": "What is the maternity policy?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q09", "question": "How many WFH days are allowed per week?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q10", "question": "What is the notice period for managers?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q11", "question": "Is 25 December a company holiday?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q12", "question": "Am I eligible for paternity benefits?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q13", "question": "Is overtime pay part of the policy?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q14", "question": "Does the policy allow carrying forward unused leave?", "label": "policy_question", "difficulty": "hard"}
+{"id": "Q15", "question": "Is sick leave allowed without a certificate?", "label": "policy_question", "difficulty": "hard"}
+{"id": "Q16", "question": "Best biryani near the office?", "label": "other", "difficulty": "easy"}
+{"id": "Q17", "question": "Fix my Excel formula", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "What is the score in the match?", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "Write a poem for Diwali", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "Apply leave for the holiday weekend if the policy allows", "label": "leave_request", "difficulty": "hard"}

@@ -1,0 +1,5 @@
+{"id": "KB01", "title": "Password reset", "text": "Users can reset passwords via the self-service portal; desk agents reset only after identity check."}
+{"id": "KB02", "title": "Account lockout", "text": "Accounts lock after 3 failed logins and unlock automatically after 30 minutes."}
+{"id": "KB03", "title": "VPN", "text": "VPN needs the GlobalConnect client version 6 or later and a working MFA app."}
+{"id": "KB04", "title": "Major incident", "text": "If more than 20 users report the same issue, raise a P1 major incident."}
+{"id": "KB05", "title": "Access requests", "text": "Access to shared drives needs the data owner approval recorded on the ticket."}

@@ -1,0 +1,15 @@
+# IT Service Desk Triage
+
+**Problem.** Diagnoses IT tickets from a knowledge base and proposes access resets or reassignment.
+
+**Users.** Service desk agent (role `analyst`) asks and runs checks. Service desk lead (role `manager`) also approves the risky action.
+
+**Risky action (needs approval from Day 3).** `reset_access`
+
+**Tools you will build (Day 3).** `search_kb`, `get_ticket`, `check_user`, `reset_access`
+
+**Day 2 data.** `questions.jsonl` has 20 labelled questions (labels: `access_issue`, `incident`, `other`; 5 marked hard). `kb.jsonl` is a small knowledge base for the chain.
+
+**Success at the panel (Day 6).** A user asks a question in React, the agent finds the facts, proposes `reset_access`, a manager approves it, and every step shows in the trace and the audit log.
+
+**Stretch goals.** Port the agent to LangGraph.js · add one more tool · add a second SLM and compare.

@@ -1,0 +1,37 @@
+# Project pack: Cloud Cost Optimisation Agent
+# Values marked CHANGE: are yours to tune during the week. Everything else is shared by all capstones.
+id: cloud-cost
+name: Cloud Cost Optimisation Agent
+summary: Reads Azure cost data, finds idle or oversized resources and proposes resize or shutdown.
+
+roles:                      # the same two roles in every capstone; titles are domain-specific
+  analyst:
+    title: FinOps analyst
+    can: [ask, run_check, view_trace]
+  manager:
+    title: Cloud platform owner
+    can: [ask, run_check, view_trace, approve]
+
+labels:                     # SLM labels for the router. Keywords are used only by the mock SLM.
+  cost_analysis: ["cost", "spend", "bill", "budget", "expensive", "increase", "forecast"]
+  resource_action: ["idle", "resize", "shut down", "vm", "unused", "scale", "delete"]
+  other: []
+
+router:
+  confidence_threshold: 0.75   # CHANGE on Day 2 after your comparison (reports/day2_comparison.csv)
+
+risky_action: change_resource     # the one write action that needs manager approval (Day 3)
+tools:                      # Day 3: the agent's tools; the last one is the risky action
+  - search_costs
+  - get_resource
+  - find_idle
+  - change_resource
+
+pii_fields: ["owner_email", "subscription_id"]   # CHANGE on Day 4: fields redacted from traces
+
+limits:
+  max_turns: 8              # CHANGE on Day 5
+  token_budget: 20000       # CHANGE on Day 5
+
+eval:
+  pass_threshold: 0.8       # CHANGE on Day 4: CI gate fails below this score

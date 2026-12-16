@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "Why did our Azure bill increase in November?", "label": "cost_analysis", "difficulty": "easy"}
+{"id": "Q02", "question": "What is the spend on the analytics subscription?", "label": "cost_analysis", "difficulty": "easy"}
+{"id": "Q03", "question": "Are we over budget this quarter?", "label": "cost_analysis", "difficulty": "easy"}
+{"id": "Q04", "question": "Which service is the most expensive?", "label": "cost_analysis", "difficulty": "easy"}
+{"id": "Q05", "question": "Forecast next month cost for production", "label": "cost_analysis", "difficulty": "easy"}
+{"id": "Q06", "question": "Show cost by team for October", "label": "cost_analysis", "difficulty": "easy"}
+{"id": "Q07", "question": "How much would we save if we resize the VMs?", "label": "cost_analysis", "difficulty": "hard"}
+{"id": "Q08", "question": "List idle VMs in the dev subscription", "label": "resource_action", "difficulty": "easy"}
+{"id": "Q09", "question": "Resize vm-batch-02 to a smaller size", "label": "resource_action", "difficulty": "easy"}
+{"id": "Q10", "question": "Shut down unused test servers at night", "label": "resource_action", "difficulty": "easy"}
+{"id": "Q11", "question": "Delete unattached disks older than 30 days", "label": "resource_action", "difficulty": "easy"}
+{"id": "Q12", "question": "Scale down the AKS node pool on weekends", "label": "resource_action", "difficulty": "easy"}
+{"id": "Q13", "question": "Which databases are unused?", "label": "resource_action", "difficulty": "easy"}
+{"id": "Q14", "question": "Shut down the expensive idle VM", "label": "resource_action", "difficulty": "hard"}
+{"id": "Q15", "question": "Delete unused resources to cut the bill", "label": "resource_action", "difficulty": "hard"}
+{"id": "Q16", "question": "What is the weather in Delhi?", "label": "other", "difficulty": "easy"}
+{"id": "Q17", "question": "Suggest a gift for my manager", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "Who is the CEO of Microsoft?", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "Summarise this news article", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "Is the cost spike caused by an idle VM?", "label": "cost_analysis", "difficulty": "hard"}

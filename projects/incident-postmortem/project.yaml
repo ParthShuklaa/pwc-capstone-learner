@@ -1,0 +1,37 @@
+# Project pack: Incident Postmortem Agent
+# Values marked CHANGE: are yours to tune during the week. Everything else is shared by all capstones.
+id: incident-postmortem
+name: Incident Postmortem Agent
+summary: Reads logs and alerts, drafts a root-cause analysis and opens fix tickets after review.
+
+roles:                      # the same two roles in every capstone; titles are domain-specific
+  analyst:
+    title: Site reliability engineer
+    can: [ask, run_check, view_trace]
+  manager:
+    title: Engineering manager
+    can: [ask, run_check, view_trace, approve]
+
+labels:                     # SLM labels for the router. Keywords are used only by the mock SLM.
+  incident_analysis: ["incident", "outage", "root cause", "rca", "alert", "logs", "latency"]
+  fix_tracking: ["fix", "ticket", "action item", "follow-up", "owner", "jira", "due"]
+  other: []
+
+router:
+  confidence_threshold: 0.75   # CHANGE on Day 2 after your comparison (reports/day2_comparison.csv)
+
+risky_action: publish_postmortem     # the one write action that needs manager approval (Day 3)
+tools:                      # Day 3: the agent's tools; the last one is the risky action
+  - search_logs
+  - get_incident
+  - build_timeline
+  - publish_postmortem
+
+pii_fields: ["user_ip", "customer_email"]   # CHANGE on Day 4: fields redacted from traces
+
+limits:
+  max_turns: 8              # CHANGE on Day 5
+  token_budget: 20000       # CHANGE on Day 5
+
+eval:
+  pass_threshold: 0.8       # CHANGE on Day 4: CI gate fails below this score

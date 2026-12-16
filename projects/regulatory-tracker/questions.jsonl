@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "Summarise the latest RBI circular on KYC", "label": "circular_summary", "difficulty": "easy"}
+{"id": "Q02", "question": "What changed in the SEBI notification this week?", "label": "circular_summary", "difficulty": "easy"}
+{"id": "Q03", "question": "List all circulars issued in November", "label": "circular_summary", "difficulty": "easy"}
+{"id": "Q04", "question": "Explain the new regulation on outsourcing", "label": "circular_summary", "difficulty": "easy"}
+{"id": "Q05", "question": "What does the amendment to the IT guideline say?", "label": "circular_summary", "difficulty": "easy"}
+{"id": "Q06", "question": "When is the RBI circular effective?", "label": "circular_summary", "difficulty": "easy"}
+{"id": "Q07", "question": "Does the new circular impact anything?", "label": "circular_summary", "difficulty": "hard"}
+{"id": "Q08", "question": "Which internal policy needs an update for the KYC change?", "label": "policy_mapping", "difficulty": "easy"}
+{"id": "Q09", "question": "Map the new rule to our controls", "label": "policy_mapping", "difficulty": "easy"}
+{"id": "Q10", "question": "What is the impact on the vendor management policy?", "label": "policy_mapping", "difficulty": "easy"}
+{"id": "Q11", "question": "Show the gap between our policy and the new guideline", "label": "policy_mapping", "difficulty": "easy"}
+{"id": "Q12", "question": "Which control owner should update the policy?", "label": "policy_mapping", "difficulty": "easy"}
+{"id": "Q13", "question": "List policies not reviewed this year", "label": "policy_mapping", "difficulty": "easy"}
+{"id": "Q14", "question": "Map the SEBI circular to our internal policy", "label": "policy_mapping", "difficulty": "hard"}
+{"id": "Q15", "question": "Which controls are affected by the RBI amendment?", "label": "policy_mapping", "difficulty": "hard"}
+{"id": "Q16", "question": "Book a cab to the airport", "label": "other", "difficulty": "easy"}
+{"id": "Q17", "question": "What is a good laptop?", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "Write a farewell note", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "How tall is Mount Everest?", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "Summarise the circular and its policy impact", "label": "circular_summary", "difficulty": "hard"}

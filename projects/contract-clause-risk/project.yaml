@@ -1,0 +1,37 @@
+# Project pack: Contract Clause Risk Reviewer
+# Values marked CHANGE: are yours to tune during the week. Everything else is shared by all capstones.
+id: contract-clause-risk
+name: Contract Clause Risk Reviewer
+summary: Compares contract clauses with the standard playbook and proposes redlines for legal.
+
+roles:                      # the same two roles in every capstone; titles are domain-specific
+  analyst:
+    title: Contract analyst
+    can: [ask, run_check, view_trace]
+  manager:
+    title: Legal counsel
+    can: [ask, run_check, view_trace, approve]
+
+labels:                     # SLM labels for the router. Keywords are used only by the mock SLM.
+  clause_review: ["clause", "indemnity", "liability", "termination", "warranty", "confidentiality", "intellectual property"]
+  playbook_question: ["playbook", "standard", "fallback", "acceptable", "position", "template", "guideline"]
+  other: []
+
+router:
+  confidence_threshold: 0.75   # CHANGE on Day 2 after your comparison (reports/day2_comparison.csv)
+
+risky_action: send_redlines     # the one write action that needs manager approval (Day 3)
+tools:                      # Day 3: the agent's tools; the last one is the risky action
+  - search_playbook
+  - get_clause
+  - compare_clause
+  - send_redlines
+
+pii_fields: ["counterparty_contact", "signatory_email"]   # CHANGE on Day 4: fields redacted from traces
+
+limits:
+  max_turns: 8              # CHANGE on Day 5
+  token_budget: 20000       # CHANGE on Day 5
+
+eval:
+  pass_threshold: 0.8       # CHANGE on Day 4: CI gate fails below this score

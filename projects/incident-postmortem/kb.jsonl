@@ -1,0 +1,5 @@
+{"id": "KB01", "title": "INC-441", "text": "INC-441 payment outage 02:05-02:40; DB connection pool exhausted after a config change."}
+{"id": "KB02", "title": "Postmortem template", "text": "A postmortem has a summary, impact, timeline, root cause, and action items with owners and due dates."}
+{"id": "KB03", "title": "Alerting", "text": "The first alert for INC-441 was p95 latency above 2 seconds at 02:07."}
+{"id": "KB04", "title": "Action items", "text": "Each action item needs an owner, a ticket and a due date within 30 days."}
+{"id": "KB05", "title": "Publishing", "text": "Postmortems are published only after engineering manager review."}

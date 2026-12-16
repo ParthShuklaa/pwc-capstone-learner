@@ -1,0 +1,5 @@
+{"id": "KB01", "title": "Liability cap", "text": "Standard position: liability capped at 12 months of fees; fallback 24 months; never unlimited except for data breach and IP."}
+{"id": "KB02", "title": "Indemnity", "text": "We indemnify only for third-party IP claims; mutual indemnity is the fallback."}
+{"id": "KB03", "title": "Termination", "text": "Standard notice for termination for convenience is 90 days; minimum acceptable is 30 days."}
+{"id": "KB04", "title": "Confidentiality", "text": "Confidentiality lasts 3 years after termination; trade secrets indefinitely."}
+{"id": "KB05", "title": "Redlines", "text": "Redlines go to the counterparty only after legal counsel approval."}

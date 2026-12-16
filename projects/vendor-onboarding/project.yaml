@@ -1,0 +1,37 @@
+# Project pack: Vendor Onboarding Agent
+# Values marked CHANGE: are yours to tune during the week. Everything else is shared by all capstones.
+id: vendor-onboarding
+name: Vendor Onboarding Agent
+summary: Checks vendor KYC documents and sanctions-list matches before activation in the ERP.
+
+roles:                      # the same two roles in every capstone; titles are domain-specific
+  analyst:
+    title: Procurement analyst
+    can: [ask, run_check, view_trace]
+  manager:
+    title: Procurement manager
+    can: [ask, run_check, view_trace, approve]
+
+labels:                     # SLM labels for the router. Keywords are used only by the mock SLM.
+  kyc_check: ["kyc", "pan", "gst", "certificate", "registration", "sanction", "bank letter"]
+  onboarding_status: ["status", "activate", "pending", "erp", "approved", "onboarding", "vendor code"]
+  other: []
+
+router:
+  confidence_threshold: 0.75   # CHANGE on Day 2 after your comparison (reports/day2_comparison.csv)
+
+risky_action: activate_vendor     # the one write action that needs manager approval (Day 3)
+tools:                      # Day 3: the agent's tools; the last one is the risky action
+  - search_vendor_docs
+  - get_vendor
+  - screen_sanctions
+  - activate_vendor
+
+pii_fields: ["pan_number", "bank_account", "contact_phone"]   # CHANGE on Day 4: fields redacted from traces
+
+limits:
+  max_turns: 8              # CHANGE on Day 5
+  token_budget: 20000       # CHANGE on Day 5
+
+eval:
+  pass_threshold: 0.8       # CHANGE on Day 4: CI gate fails below this score

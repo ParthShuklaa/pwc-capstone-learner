@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "Review claim EXP-221 for the Pune trip", "label": "claim_review", "difficulty": "easy"}
+{"id": "Q02", "question": "Is the receipt attached to my taxi claim?", "label": "claim_review", "difficulty": "easy"}
+{"id": "Q03", "question": "When will my hotel claim be reimbursed?", "label": "claim_review", "difficulty": "easy"}
+{"id": "Q04", "question": "Check the meal bill on claim EXP-310", "label": "claim_review", "difficulty": "easy"}
+{"id": "Q05", "question": "Why was claim EXP-118 sent back?", "label": "claim_review", "difficulty": "easy"}
+{"id": "Q06", "question": "Show all pending claims for the sales team", "label": "claim_review", "difficulty": "easy"}
+{"id": "Q07", "question": "Is this hotel claim within the limit?", "label": "claim_review", "difficulty": "hard"}
+{"id": "Q08", "question": "What is the per diem for Bengaluru?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q09", "question": "Am I eligible for business class on a 6-hour flight?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q10", "question": "Is alcohol allowed in client dinners?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q11", "question": "What is the hotel limit for metro cities?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q12", "question": "Which rule covers personal car use?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q13", "question": "Are interns entitled to travel advances?", "label": "policy_question", "difficulty": "easy"}
+{"id": "Q14", "question": "Is a taxi receipt required under the policy rule?", "label": "policy_question", "difficulty": "hard"}
+{"id": "Q15", "question": "Which meal limit applies to my claim?", "label": "policy_question", "difficulty": "hard"}
+{"id": "Q16", "question": "Order a pizza for the team", "label": "other", "difficulty": "easy"}
+{"id": "Q17", "question": "How do I reset my phone?", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "Suggest a movie for tonight", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "What is 15% of 2400?", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "Can I claim the hotel bill if the policy limit was exceeded?", "label": "claim_review", "difficulty": "hard"}

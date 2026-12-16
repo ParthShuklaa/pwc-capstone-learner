@@ -1,0 +1,37 @@
+# Project pack: Regulatory Change Tracker
+# Values marked CHANGE: are yours to tune during the week. Everything else is shared by all capstones.
+id: regulatory-tracker
+name: Regulatory Change Tracker
+summary: Summarises new regulatory circulars and maps them to internal policies and controls.
+
+roles:                      # the same two roles in every capstone; titles are domain-specific
+  analyst:
+    title: Compliance analyst
+    can: [ask, run_check, view_trace]
+  manager:
+    title: Chief compliance officer
+    can: [ask, run_check, view_trace, approve]
+
+labels:                     # SLM labels for the router. Keywords are used only by the mock SLM.
+  circular_summary: ["circular", "rbi", "sebi", "notification", "regulation", "guideline", "amendment"]
+  policy_mapping: ["policy", "map", "impact", "internal", "update", "gap", "control"]
+  other: []
+
+router:
+  confidence_threshold: 0.75   # CHANGE on Day 2 after your comparison (reports/day2_comparison.csv)
+
+risky_action: create_policy_task     # the one write action that needs manager approval (Day 3)
+tools:                      # Day 3: the agent's tools; the last one is the risky action
+  - search_circulars
+  - get_policy
+  - map_impact
+  - create_policy_task
+
+pii_fields: ["officer_email"]   # CHANGE on Day 4: fields redacted from traces
+
+limits:
+  max_turns: 8              # CHANGE on Day 5
+  token_budget: 20000       # CHANGE on Day 5
+
+eval:
+  pass_threshold: 0.8       # CHANGE on Day 4: CI gate fails below this score

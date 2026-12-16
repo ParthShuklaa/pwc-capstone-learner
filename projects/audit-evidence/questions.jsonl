@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "How many samples do we test for control C-12?", "label": "control_testing", "difficulty": "easy"}
+{"id": "Q02", "question": "Has the walkthrough for the payroll control been done?", "label": "control_testing", "difficulty": "easy"}
+{"id": "Q03", "question": "Is control AC-04 designed well?", "label": "control_testing", "difficulty": "easy"}
+{"id": "Q04", "question": "Which ITGC controls failed testing?", "label": "control_testing", "difficulty": "easy"}
+{"id": "Q05", "question": "What is the test approach for user access reviews?", "label": "control_testing", "difficulty": "easy"}
+{"id": "Q06", "question": "Show operating effectiveness results for Q3", "label": "control_testing", "difficulty": "easy"}
+{"id": "Q07", "question": "Is the sample evidence enough to test control C-07?", "label": "control_testing", "difficulty": "hard"}
+{"id": "Q08", "question": "Which documents are missing for control C-12?", "label": "evidence_request", "difficulty": "easy"}
+{"id": "Q09", "question": "Request the screenshot of the access review from IT", "label": "evidence_request", "difficulty": "easy"}
+{"id": "Q10", "question": "Has finance uploaded the bank reconciliation file?", "label": "evidence_request", "difficulty": "easy"}
+{"id": "Q11", "question": "Send a reminder for the missing evidence pack", "label": "evidence_request", "difficulty": "easy"}
+{"id": "Q12", "question": "Which files were uploaded this week?", "label": "evidence_request", "difficulty": "easy"}
+{"id": "Q13", "question": "Is the change-ticket document attached for March?", "label": "evidence_request", "difficulty": "easy"}
+{"id": "Q14", "question": "Which control has a missing document in its evidence pack?", "label": "evidence_request", "difficulty": "hard"}
+{"id": "Q15", "question": "Upload the test file for the walkthrough", "label": "evidence_request", "difficulty": "hard"}
+{"id": "Q16", "question": "What time is lunch today?", "label": "other", "difficulty": "easy"}
+{"id": "Q17", "question": "Translate this email to Hindi", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "Recommend a laptop bag", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "What is the capital of Australia?", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "Is the uploaded sample enough to close the control test?", "label": "control_testing", "difficulty": "hard"}

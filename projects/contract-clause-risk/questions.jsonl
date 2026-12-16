@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "Review the indemnity clause in the Helix MSA", "label": "clause_review", "difficulty": "easy"}
+{"id": "Q02", "question": "Is the liability cap in section 9 too high?", "label": "clause_review", "difficulty": "easy"}
+{"id": "Q03", "question": "Check the termination clause for notice period", "label": "clause_review", "difficulty": "easy"}
+{"id": "Q04", "question": "Does the warranty clause exclude consequential loss?", "label": "clause_review", "difficulty": "easy"}
+{"id": "Q05", "question": "Flag risks in the confidentiality clause", "label": "clause_review", "difficulty": "easy"}
+{"id": "Q06", "question": "Who owns the IP under clause 12?", "label": "clause_review", "difficulty": "easy"}
+{"id": "Q07", "question": "Is this liability clause acceptable?", "label": "clause_review", "difficulty": "hard"}
+{"id": "Q08", "question": "What is our standard position on limitation of liability?", "label": "playbook_question", "difficulty": "easy"}
+{"id": "Q09", "question": "Which fallback can we offer on payment terms?", "label": "playbook_question", "difficulty": "easy"}
+{"id": "Q10", "question": "Is a 2-year non-compete acceptable under the playbook?", "label": "playbook_question", "difficulty": "easy"}
+{"id": "Q11", "question": "Share the template for data protection terms", "label": "playbook_question", "difficulty": "easy"}
+{"id": "Q12", "question": "What guideline applies to governing law?", "label": "playbook_question", "difficulty": "easy"}
+{"id": "Q13", "question": "When can we accept unlimited liability?", "label": "playbook_question", "difficulty": "easy"}
+{"id": "Q14", "question": "What is the playbook fallback for the indemnity clause?", "label": "playbook_question", "difficulty": "hard"}
+{"id": "Q15", "question": "Is the standard termination position different for SaaS?", "label": "playbook_question", "difficulty": "hard"}
+{"id": "Q16", "question": "Plan a weekend trip to Goa", "label": "other", "difficulty": "easy"}
+{"id": "Q17", "question": "What is the stock price of TCS?", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "Write a LinkedIn post", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "How many days in a leap year?", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "Does the warranty clause match our standard template?", "label": "clause_review", "difficulty": "hard"}
