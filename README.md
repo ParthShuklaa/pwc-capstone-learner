@@ -42,7 +42,7 @@ Pick one folder in `projects/` and set `PROJECT=<id>` in `.env`. Your work lives
 | Day | Branch | You build | Guide |
 | --- | --- | --- | --- |
 | 2 | `day2` | SLM vs LLM comparison, router threshold, decision note | [docs/DAY2_LAB.md](docs/DAY2_LAB.md) |
-| 3 | `day3` | Domain tools, approval before the risky action, RBAC, audit | arrives with the branch |
+| 3 | `day3` | Domain tools, approval before the risky action, RBAC, audit | [docs/DAY3_LAB.md](docs/DAY3_LAB.md) |
 | 4 | `day4` | Tracing, 20 golden cases, CI gate, guardrails | arrives with the branch |
 | 5 | `day5` | Supervisor + 3 specialists, limits, deploy to Azure | arrives with the branch |
 | 6 | `day6` | Evidence and panel | arrives with the branch |
