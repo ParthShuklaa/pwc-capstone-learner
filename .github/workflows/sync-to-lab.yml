@@ -1,0 +1,56 @@
+# Copies the course boilerplate (main and dayN branches) from this public repo to the trainer's lab repo.
+# Runs on every push to main or a dayN branch, every morning at 9:00 IST, and on demand (Actions tab -> Run workflow).
+# It never touches learner/* branches or learners' tags in the lab repo.
+#
+# One-time setup in THIS repo (Settings -> Secrets and variables -> Actions):
+#   Secret   LAB_PUSH_TOKEN  fine-grained token of the lab trainer account, repo pwc-capstone only,
+#                            Contents: Read and write, Workflows: Read and write
+#   Variable LAB_REPO        nuveprogithub1796465779388_Nuvepro/pwc-capstone   (change if the lab repo moves)
+name: sync-to-lab
+
+on:
+  push:
+    branches: [main, "day*"]
+  schedule:
+    - cron: "30 3 * * *"        # 9:00 IST every day: a safety net if a push was missed
+  workflow_dispatch:
+
+concurrency:
+  group: sync-to-lab
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'ParthShuklaa/pwc-capstone-learner'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the setup
+        env:
+          TOKEN: ${{ secrets.LAB_PUSH_TOKEN }}
+          LAB_REPO: ${{ vars.LAB_REPO }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::error::Add the LAB_PUSH_TOKEN secret (see the comment at the top of this file)"; exit 1; fi
+          if [ -z "$LAB_REPO" ]; then echo "::error::Add the LAB_REPO variable, e.g. nuveprogithub1796465779388_Nuvepro/pwc-capstone"; exit 1; fi
+
+      - name: Push main and day branches to the lab repo
+        env:
+          TOKEN: ${{ secrets.LAB_PUSH_TOKEN }}
+          LAB_REPO: ${{ vars.LAB_REPO }}
+        run: |
+          git remote add lab "https://x-access-token:${TOKEN}@github.com/${LAB_REPO}.git"
+          branches=$(git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin | grep -E '^(main|day[0-9]+)$')
+          echo "Branches to sync: $branches"
+          for b in $branches; do
+            # a plain push: main in the lab repo only ever moves forward from here, so the lock on main stays on
+            git push lab "refs/remotes/origin/$b:refs/heads/$b"
+          done
+          # course tags only (learners' tags are named dayN-l0X-submit and are never sent from here)
+          for t in $(git tag --list | grep -vE -- '-l[0-9]{2}-submit$'); do git push lab "refs/tags/$t" 2>/dev/null || true; done
+          {
+            echo "### Synced to ${LAB_REPO}"
+            for b in $branches; do echo "- \`$b\` at $(git rev-parse --short refs/remotes/origin/$b)"; done
+          } >> "$GITHUB_STEP_SUMMARY"

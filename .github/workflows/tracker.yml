@@ -1,0 +1,51 @@
+# Trainer view of every learner's day, built from the learner/l0X branches. Runs only in the lab repo.
+# 5:20 pm IST Mon-Sat, and on demand (Actions tab -> tracker -> Run workflow).
+# Result: progress/TRACKER.md on the `tracker` branch, and the same table on the run's summary page.
+# If Actions is not available in the lab, run it by hand instead:  python tools/track_progress.py
+name: tracker
+
+on:
+  schedule:
+    - cron: "50 11 * * 1-6"     # 17:20 IST
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Day number (leave empty for today)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  track:
+    if: endsWith(github.repository_owner, '_Nuvepro')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r agent-service/requirements.txt pyyaml
+      - run: (cd api && npm ci --no-audit --no-fund) && (cd web && npm ci --no-audit --no-fund)
+      - name: Score every learner branch
+        run: python tools/track_progress.py ${{ inputs.day && format('--day {0}', inputs.day) || '' }}
+      - name: Summary
+        run: cat progress/TRACKER.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save to the tracker branch
+        run: |
+          cp progress/TRACKER.md progress/tracker.csv /tmp/
+          git config user.name "progress tracker"
+          git config user.email "tracker@users.noreply.github.com"
+          git fetch origin tracker || true
+          git switch tracker 2>/dev/null || git switch --orphan tracker
+          git rm -rq --cached . 2>/dev/null || true
+          day=$(head -1 /tmp/TRACKER.md | grep -o 'Day [0-9]*' | tr -d 'Day ')
+          mkdir -p "day-$day"
+          cp /tmp/TRACKER.md /tmp/tracker.csv "day-$day/"
+          cp /tmp/TRACKER.md README.md
+          git add README.md "day-$day"
+          git commit -m "Day $day progress $(date -u +%Y-%m-%dT%H:%MZ)" || echo "No change"
+          git push origin tracker

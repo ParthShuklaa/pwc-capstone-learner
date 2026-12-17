@@ -9,3 +9,5 @@ venv/
 progress/status.json
 agent-service/.data/
 submissions/
+progress/TRACKER.md
+progress/tracker.csv
