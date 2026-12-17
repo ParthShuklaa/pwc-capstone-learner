@@ -3,9 +3,9 @@
 # It never touches learner/* branches or learners' tags in the lab repo.
 #
 # One-time setup in THIS repo (Settings -> Secrets and variables -> Actions):
-#   Secret   LAB_PUSH_TOKEN  fine-grained token of the lab trainer account, repo pwc-capstone only,
+#   Secret   LAB_PUSH_TOKEN  fine-grained token of the lab trainer account, repo pwc-capstone-lab only,
 #                            Contents: Read and write, Workflows: Read and write
-#   Variable LAB_REPO        nuveprogithub1796465779388_Nuvepro/pwc-capstone   (change if the lab repo moves)
+#   Variable LAB_REPO        nuveprogithub1796465779388_Nuvepro/pwc-capstone-lab   (change if the lab repo moves)
 name: sync-to-lab
 
 on:
@@ -34,7 +34,7 @@ jobs:
           LAB_REPO: ${{ vars.LAB_REPO }}
         run: |
           if [ -z "$TOKEN" ]; then echo "::error::Add the LAB_PUSH_TOKEN secret (see the comment at the top of this file)"; exit 1; fi
-          if [ -z "$LAB_REPO" ]; then echo "::error::Add the LAB_REPO variable, e.g. nuveprogithub1796465779388_Nuvepro/pwc-capstone"; exit 1; fi
+          if [ -z "$LAB_REPO" ]; then echo "::error::Add the LAB_REPO variable, e.g. nuveprogithub1796465779388_Nuvepro/pwc-capstone-lab"; exit 1; fi
 
       - name: Push main and day branches to the lab repo
         env:

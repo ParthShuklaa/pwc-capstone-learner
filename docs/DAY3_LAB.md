@@ -21,16 +21,15 @@ Everything works in **mock mode** first (no keys). Values you are expected to ch
 ## Step 0 · Get today's code (9:30, 10 minutes)
 
 ```bash
-cd <your repo>
+cd pwc-capstone-lab
+git checkout learner/l05                      # your own branch (your ID)
 git status                                    # must be clean; commit or stash first
-git fetch upstream                            # upstream = ParthShuklaa/pwc-capstone-learner
-git merge upstream/day3 -m "Merge day3"
-git log --oneline | head -3                   # your commits plus "Merge day3"
+git pull origin main                          # today's code; your project folder is kept
+git log --oneline | head -3
 git check-ignore .env                          # must print .env
 ```
 
-If you have no `upstream` remote yet:
-`git remote add upstream https://github.com/ParthShuklaa/pwc-capstone-learner.git`
+Not cloned yet? See "Set up once" in `projects/<your-id>/README.md`.
 
 No git, or the lab blocks it: on https://github.com/ParthShuklaa/pwc-capstone-learner click **Code → Download ZIP** (`main` has today's code), unzip it and copy it over your folder.
 Keep your own `.env`, `projects/<your-id>/`, `docs/`, `reports/`, `ai-log/` and `progress/DAILY_LOG.md`.
@@ -171,16 +170,16 @@ The Progress page shows the same result.
 ## Step 12 · Push your progress by 5:00 pm
 
 1. Fill in the Day 3 section of `progress/DAILY_LOG.md` and `ai-log/day-3.md`.
-2. Commit, tag and push to your fork (`pwc-<your-id>`):
+2. Commit, tag and push **your branch** in the lab repo:
 
 ```bash
 git add -A && git commit -m "Day 3: domain tools, approval interrupt, RBAC, audit"
-git tag day3-submit && git push origin main --tags
+git tag day3-l05-submit && git push origin learner/l05 --tags     # your ID
 ```
 
-No fork yet? Follow "Set up your repo" in `projects/<your-id>/README.md` first.
+Not set up yet? Follow "Set up once" in `projects/<your-id>/README.md`.
 
-**Lab blocks `git push`?** Run `python tools/make_submission.py --day 3 --learner L05` (your own ID), fix any `!` warnings, and upload `submissions/pwc-<id>-<project>-day3.zip` in the form.
+**Lab blocks `git push`?** Run `python tools/make_submission.py --day 3 --learner L05` (your own ID) and upload the zip in the form.
 
 Never commit `.env` or anything under `agent-service/.data/`.
 

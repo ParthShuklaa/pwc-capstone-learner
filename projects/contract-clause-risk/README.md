@@ -1,6 +1,6 @@
 # Contract Clause Risk Reviewer · your capstone guide
 
-**Learner:** L06 · **Project id:** `contract-clause-risk` · **Your repo:** `pwc-l06`
+**Learner:** L06 · **Project id:** `contract-clause-risk` · **Your branch:** `learner/l06` in [pwc-capstone-lab](https://github.com/nuveprogithub1796465779388_Nuvepro/pwc-capstone-lab)
 
 Compares contract clauses with the standard playbook and proposes redlines for legal.
 
@@ -13,43 +13,46 @@ Compares contract clauses with the standard playbook and proposes redlines for l
 
 Work only in **this folder** plus `docs/`, `reports/`, `ai-log/` and `progress/DAILY_LOG.md`. Leave other projects' folders alone.
 
-## Set up your repo (once)
+## Set up once (lab GitHub account)
 
-1. On https://github.com/ParthShuklaa/pwc-capstone-learner click **Fork**, and name the fork `pwc-l06`.
-2. Clone it and add the course repo as `upstream`:
+1. Accept the invite to the course repo: email, or https://github.com/notifications, signed in with your lab GitHub account.
+2. Clone it and switch to **your** branch:
    ```bash
-   git clone https://github.com/<your-github-user>/pwc-l06.git
-   cd pwc-l06
-   git remote add upstream https://github.com/ParthShuklaa/pwc-capstone-learner.git
+   git clone https://github.com/nuveprogithub1796465779388_Nuvepro/pwc-capstone-lab.git
+   cd pwc-capstone-lab
+   git checkout learner/l06
    ```
 3. Copy `.env.example` to `.env` and set `PROJECT=contract-clause-risk`. Never commit `.env` (`git check-ignore .env` must print `.env`).
-4. Open your progress PR once: on your fork click **Contribute → Open pull request** (into `ParthShuklaa/pwc-capstone-learner` `main`), title it `L06 · contract-clause-risk`, and keep it open all week. Every push updates it. Never merge it.
-5. Post your fork's link in the common chat once. The same link works all week.
+4. Already have work from a zip or another folder? Copy in your own files (this folder, `docs/`, `reports/`, `ai-log/`, `progress/DAILY_LOG.md`, `.env`), then `git add -A && git commit -m "My work so far" && git push`.
 
-Already working from a zip? Fork as above, then copy your own files (this folder, `docs/`, `reports/`, `ai-log/`, `progress/DAILY_LOG.md`) into the clone and commit them.
+Push only to `learner/l06`. Never push to `main`: it is locked and holds the course code.
 
 ## Every morning
 
 ```bash
-git status                          # clean first: commit or stash
-git pull upstream main              # today's boilerplate; this folder keeps your changes
+git checkout learner/l06
+git add -A && git commit -m "Before update"     # nothing uncommitted (skip if clean)
+git branch backup-dayN                          # CHANGE: today's day, a restore point
+git pull origin main                            # today's boilerplate; this folder keeps your changes
 cd agent-service && pip install -r requirements.txt && cd ..
 ```
 
+Conflict in your project folder? Keep yours: `git checkout --ours projects/contract-clause-risk` then `git add` and `git commit`. Something went wrong? `git reset --hard backup-dayN`.
 Then follow that day's lab in `docs/` (Day 3: `docs/DAY3_LAB.md`).
 
 ## Every evening, by 5:00 pm
+
+Fill in today's section of `progress/DAILY_LOG.md` and `ai-log/day-N.md`, then:
 
 ```bash
 python tools/check_progress.py --day 3          # CHANGE: today's day
 git add -A
 git commit -m "Day 3: domain tools, approval interrupt, RBAC, audit"
-git tag day3-submit                             # CHANGE: dayN-submit
-git push origin main --tags
+git tag day3-l06-submit                       # CHANGE: dayN-l06-submit
+git push origin learner/l06 --tags
 ```
 
-Fill in today's section of `progress/DAILY_LOG.md` and `ai-log/day-3.md` before you commit. The evaluator reads your fork at 5:15 pm, and your open PR shows your day score in the "ci" check summary.
-**Lab blocks git push?** Run `python tools/make_submission.py --day 3 --learner L06` and upload the zip instead, then push when you can.
+The trainer's tracker reads your branch at 5:15 pm. **Lab blocks git push?** Run `python tools/make_submission.py --day 3 --learner L06` and upload the zip, then push when you can.
 
 ## What you change in this folder, day by day
 

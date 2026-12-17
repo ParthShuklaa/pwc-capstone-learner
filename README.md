@@ -1,6 +1,6 @@
 # Capstone starter (Day 3)
 
-> **Learners: start here.** Click **Fork** (not "Use this template") to make your own copy named `pwc-<your-learner-id>`, so `git merge upstream/dayN` works every morning, then read [docs/CAPSTONE_BLUEPRINT.md](docs/CAPSTONE_BLUEPRINT.md): the common blueprint for all 11 projects. Today's steps: [docs/DAY3_LAB.md](docs/DAY3_LAB.md) (Day 2: [docs/DAY2_LAB.md](docs/DAY2_LAB.md)).
+> **Learners: start here.** Work in the lab copy of this repo, https://github.com/nuveprogithub1796465779388_Nuvepro/pwc-capstone-lab, on your own branch `learner/l0X`. Your project's guide: `projects/<your-id>/README.md`. Then read [docs/CAPSTONE_BLUEPRINT.md](docs/CAPSTONE_BLUEPRINT.md). Today's steps: [docs/DAY3_LAB.md](docs/DAY3_LAB.md).
 
 One starter for all 11 capstones. Python runs only the agent service; your MERN app (React + Express) owns the product.
 
@@ -48,7 +48,7 @@ Pick one folder in `projects/` and set `PROJECT=<id>` in `.env`. Your work lives
 | 6 | `day6` | Evidence and panel | arrives with the branch |
 
 Each morning, get the day's code (the `main` branch always has today's boilerplate):
-- **With git:** `git pull upstream main` (or `git fetch upstream && git merge upstream/dayN`)
+- **With git:** on your branch, `git pull origin main`
 - **No git in the lab:** Code → Download ZIP from this repo, unzip, and copy it over your folder.
   Keep your own `.env`, `projects/<your-id>/`, `docs/`, `reports/`, `ai-log/` and `progress/DAILY_LOG.md`.
 
@@ -62,28 +62,22 @@ python tools/check_progress.py --day 2
 
 It runs the same checks the evaluator runs at 5:25 pm and writes `progress/PROGRESS.md`. The React **Progress** page shows the same result.
 
-## Share today's progress (push to your fork)
+## Share today's progress (push your branch)
 
 1. Fill in today's section of `progress/DAILY_LOG.md` and `ai-log/day-N.md`.
-2. Commit, tag and push (from the repo's top folder):
+2. Commit, tag and push your own branch in the lab repo:
 
 ```bash
-python tools/check_progress.py --day 3                   # CHANGE: today's day
+python tools/check_progress.py --day 3                    # CHANGE: today's day
 git add -A && git commit -m "Day 3: domain tools, approval interrupt, RBAC, audit"
-git tag day3-submit && git push origin main --tags        # CHANGE: dayN-submit
+git tag day3-l05-submit && git push origin learner/l05 --tags   # CHANGE: your ID and the day
 ```
-
-The evaluator reads every fork named `pwc-l0X` at 5:15 pm, so all your days build up in one history.
-
-**Your progress PR (open once):** on your fork click **Contribute → Open pull request** into this repo's `main`, title it `L05 · it-service-desk` (your ID and project), and keep it open all week. Each push updates it, CI runs your day checks, and the run summary shows your score. Never merge it.
 
 **Lab blocks `git push`?** Make a zip instead and upload it in the form, then push when you can:
 
 ```bash
 python tools/make_submission.py --day 3 --learner L05    # CHANGE: today's day and your learner ID
 ```
-
-It refreshes `progress/PROGRESS.md`, leaves out `.env`, `.venv`, `node_modules` and `.git`, warns about keys, and adds `SUBMISSION.txt`.
 
 ## Tests
 
