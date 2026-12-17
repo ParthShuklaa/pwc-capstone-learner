@@ -39,10 +39,28 @@ def git(*args, cwd=ROOT, check=False):
     return p.stdout.strip()
 
 
-def learner_branches():
-    git("fetch", "--quiet", "origin", "+refs/heads/learner/*:refs/remotes/origin/learner/*", "+refs/heads/main:refs/remotes/origin/main")
-    refs = git("for-each-ref", "--format=%(refname:strip=3)", "refs/remotes/origin/learner").split()
-    return sorted(r.split("/", 1)[1] for r in refs if "/" in r)
+def load_map(path):
+    """progress/branch-map.csv: learner,branch  (for learners who pushed to a branch with another name)."""
+    out = {}
+    if path and Path(path).exists():
+        for row in csv.DictReader(open(path, encoding="utf-8")):
+            lid, br = row.get("learner", "").strip().lower(), row.get("branch", "").strip()
+            if lid and br:
+                out[lid] = br
+    return out
+
+
+def learner_branches(branch_map):
+    """learner id -> branch name on origin. learner/l0X by default, or the name in branch-map.csv."""
+    git("fetch", "--quiet", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*")
+    remote = set(git("for-each-ref", "--format=%(refname:strip=3)", "refs/remotes/origin").split())
+    found = {}
+    for lid in PROJECTS:
+        for br in (branch_map.get(lid), f"learner/{lid}"):
+            if br and br in remote:
+                found[lid] = br
+                break
+    return found
 
 
 def link_node_modules(src_root, dst_root):
@@ -63,10 +81,10 @@ def day_log_filled(tree, day):
     return bool(m and re.search(r"- Done:[ \t]*\S", m.group(0)))
 
 
-def check_one(lid, day, cutoff, work):
-    ref = f"refs/remotes/origin/learner/{lid}"
+def check_one(lid, branch, day, cutoff, work):
+    ref = f"refs/remotes/origin/{branch}"
     sha = git("rev-list", "-1", f"--before={cutoff}", ref)
-    row = {"learner": lid.upper(), "project": PROJECTS.get(lid, "?"), "commit": sha[:7] if sha else "",
+    row = {"learner": lid.upper(), "project": PROJECTS.get(lid, "?"), "branch": branch, "commit": sha[:7] if sha else "",
            "commits_today": 0, "auto": "", "review_ready": "", "daily_log": "", "ai_log": "", "tag": "", "notes": ""}
     if not sha:
         row["notes"] = "no commit before cut-off"
@@ -75,7 +93,7 @@ def check_one(lid, day, cutoff, work):
     own = git("log", "--format=%h", f"--since={day_start}", f"--before={cutoff.isoformat()}", sha, "^refs/remotes/origin/main")
     row["commits_today"] = len(own.split()) if own else 0
     tags = git("tag", "--points-at", sha)
-    row["tag"] = "yes" if re.search(rf"day{day}-{lid}-submit", tags) else "no"
+    row["tag"] = "yes" if re.search(rf"day{day}-{lid}-submit|{lid}-day{day}-submit", tags, re.I) else "no"
     tree = work / lid
     if tree.exists():
         git("worktree", "remove", "--force", str(tree))
@@ -113,27 +131,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--day", type=int, default=PILOT_DAYS.get(now.date().isoformat()))
     ap.add_argument("--cutoff", default=now.replace(hour=17, minute=15, second=0, microsecond=0).isoformat())
+    ap.add_argument("--map", default=str(ROOT / "progress" / "branch-map.csv"), help="learner,branch CSV for branches with other names")
     a = ap.parse_args()
     if not a.day:
         sys.exit("Not a pilot day: pass --day N")
     cutoff = datetime.fromisoformat(a.cutoff)
     work = Path(tempfile.mkdtemp(prefix="track-"))
-    branches = learner_branches()
-    rows = [check_one(lid, a.day, cutoff, work) for lid in branches]
+    branches = learner_branches(load_map(a.map))
+    rows = [check_one(lid, br, a.day, cutoff, work) for lid, br in sorted(branches.items())]
     missing = sorted(set(PROJECTS) - set(branches))
-    rows += [{"learner": m.upper(), "project": PROJECTS[m], "notes": "no learner branch"} for m in missing]
+    rows += [{"learner": m.upper(), "project": PROJECTS[m], "notes": "no branch found (add it to progress/branch-map.csv)"} for m in missing]
     rows.sort(key=lambda r: r["learner"])
 
-    cols = ["learner", "project", "commit", "commits_today", "auto", "review_ready", "daily_log", "ai_log", "tag", "notes"]
+    cols = ["learner", "project", "branch", "commit", "commits_today", "auto", "review_ready", "daily_log", "ai_log", "tag", "notes"]
     out = ROOT / "progress"
     with open(out / "tracker.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows({c: r.get(c, "") for c in cols} for r in rows)
     md = [f"# Day {a.day} progress (cut-off {cutoff:%d %b %H:%M} IST, made {now:%d %b %H:%M})", "",
-          "| Learner | Project | Commit | Own commits today | Automated | Reviewer checks ready | Daily log | AI log | Tagged | Notes |",
-          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
-    md += [f"| {r['learner']} | {r['project']} | {r.get('commit', '')} | {r.get('commits_today', '')} | {r.get('auto', '')} | "
+          "| Learner | Project | Branch | Commit | Own commits today | Automated | Reviewer checks ready | Daily log | AI log | Tagged | Notes |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    md += [f"| {r['learner']} | {r['project']} | {r.get('branch', '')} | {r.get('commit', '')} | {r.get('commits_today', '')} | {r.get('auto', '')} | "
            f"{r.get('review_ready', '')} | {r.get('daily_log', '')} | {r.get('ai_log', '')} | {r.get('tag', '')} | {r.get('notes', '')} |" for r in rows]
     (out / "TRACKER.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
