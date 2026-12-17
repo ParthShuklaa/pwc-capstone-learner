@@ -82,7 +82,7 @@ Everything else is shared starter code. Read it; don't rewrite it. Values to cha
 ```bash
 git fetch origin && git merge origin/dayN       # N = today's day
 ```
-Then follow `docs/DAYN_LAB.md` (today: `docs/DAY2_LAB.md`).
+Then follow `docs/DAYN_LAB.md` (today: `docs/DAY3_LAB.md`).
 
 **During the lab**: commit small and often. CI runs on every push.
 

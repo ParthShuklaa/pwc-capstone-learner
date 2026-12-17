@@ -4,6 +4,7 @@ const { z } = require('zod');
 const { requireAuth } = require('../middleware/auth');
 const agent = require('../services/agent');
 const { audit } = require('../audit');
+const pending = require('../services/pending');
 
 const router = express.Router();
 const AskBody = z.object({ question: z.string().min(3).max(2000) });   // zod in Express, Pydantic in Python
@@ -14,9 +15,10 @@ router.post('/', requireAuth, async (req, res) => {
   try {
     const { status, data } = await agent.createRun(parsed.data.question, req.user);
     if (status !== 200) return res.status(status).json({ error: data.detail || 'Agent error' });
-    audit('ask', req.user, { run_id: data.run_id, model: data.model, tokens: data.tokens });
+    audit('ask', req.user, { run_id: data.run_id, model: data.model, tokens: data.tokens, status: data.status });
+    if (data.status === 'awaiting_approval') pending.add(data, req.user);   // Day 3: goes to the Manager queue
     return res.json({
-      run_id: data.run_id, answer: data.answer, model: data.model, route: data.route,
+      run_id: data.run_id, status: data.status, pending: data.pending, answer: data.answer, model: data.model, route: data.route,
       tokens: data.tokens, latency_ms: data.latency_ms, cost_usd: data.cost_usd, simulated: data.simulated,
     });
   } catch (err) {

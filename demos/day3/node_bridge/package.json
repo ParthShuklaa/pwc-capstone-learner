@@ -1,0 +1,19 @@
+{
+  "name": "day3-node-bridge",
+  "version": "1.0.0",
+  "description": "Day 3 MERN bridge: Express approvals route + LangGraph.js parity",
+  "scripts": {
+    "graph:js": "node langgraph_js_agent.mjs",
+    "bridge:express": "node express_approvals.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@langchain/core": "^1.5.5",
+    "@langchain/langgraph": "^1.8.1",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "type": "commonjs"
+}

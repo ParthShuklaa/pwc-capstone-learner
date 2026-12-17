@@ -1,0 +1,13 @@
+{
+  "contracts": [
+    {"contract_id": "C-201", "vendor": "Northwind Logistics", "rate_per_unit": 120.0, "currency": "INR", "payment_days": 45, "max_monthly_units": 500, "late_fee_allowed": false},
+    {"contract_id": "C-202", "vendor": "Contoso Facilities", "rate_per_unit": 950.0, "currency": "INR", "payment_days": 30, "max_monthly_units": 60, "late_fee_allowed": true},
+    {"contract_id": "C-203", "vendor": "Fabrikam IT Services", "rate_per_unit": 2400.0, "currency": "INR", "payment_days": 60, "max_monthly_units": 160, "late_fee_allowed": false}
+  ],
+  "invoices": [
+    {"invoice_id": "INV-1041", "vendor": "Northwind Logistics", "units": 420, "rate_per_unit": 120.0, "payment_days": 45, "late_fee": 0.0, "bank_account": "XXXX-XXXX-4417"},
+    {"invoice_id": "INV-1042", "vendor": "Contoso Facilities", "units": 58, "rate_per_unit": 950.0, "payment_days": 30, "late_fee": 1500.0, "bank_account": "XXXX-XXXX-8820"},
+    {"invoice_id": "INV-1043", "vendor": "Fabrikam IT Services", "units": 172, "rate_per_unit": 2650.0, "payment_days": 30, "late_fee": 0.0, "bank_account": "XXXX-XXXX-1093"},
+    {"invoice_id": "INV-1044", "vendor": "Northwind Logistics", "units": 300, "rate_per_unit": 120.0, "payment_days": 45, "late_fee": 2200.0, "bank_account": "XXXX-XXXX-4417"}
+  ]
+}

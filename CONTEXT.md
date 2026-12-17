@@ -9,10 +9,10 @@ Give this file to Copilot / Claude Code first. Keep it to one screen and keep it
 - Risky action (needs manager approval): <from project.yaml>
 
 ## Folder map
-- `agent-service/app/` – Python agent: router.py (SLM -> LLM), chain.py, main.py (4 endpoints)
+- `agent-service/app/` – Python agent: agent_graph.py (LangGraph, Day 3), router.py, chain.py, main.py (4 endpoints)
 - `api/src/` – Express: routes/ask.js, routes/runs.js, middleware/auth.js, rbac.js, audit.js
 - `web/src/pages/` – React: Ask.jsx, ManagerQueue.jsx, Progress.jsx
-- `projects/<id>/` – my project pack: project.yaml, questions.jsonl, kb.jsonl, brief.md
+- `projects/<id>/` – my project pack: project.yaml, questions.jsonl, kb.jsonl, brief.md, tools.py (Day 3)
 
 ## Where rules live
 - Labels, threshold, tools, limits: `projects/<id>/project.yaml` (values marked # CHANGE)

@@ -22,6 +22,7 @@ export const api = {
   ask: (question) => request('/ask', { method: 'POST', body: JSON.stringify({ question }) }),
   trace: (runId) => request(`/runs/${runId}/trace`),
   approve: (runId, decision) => request(`/runs/${runId}/approve`, { method: 'POST', body: JSON.stringify({ decision }) }),
+  approvals: () => request('/approvals'),            // Day 3: Manager queue
   project: () => request('/project'),
   progress: () => request('/progress'),
 };

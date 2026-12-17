@@ -1,6 +1,6 @@
 # Capstone starter (Day 2)
 
-> **Learners: start here.** Click **Fork** (not "Use this template") to make your own copy named `pwc-<your-learner-id>`, so `git merge upstream/dayN` works every morning, then read [docs/CAPSTONE_BLUEPRINT.md](docs/CAPSTONE_BLUEPRINT.md): the common blueprint for all 11 projects. Today's steps: [docs/DAY2_LAB.md](docs/DAY2_LAB.md).
+> **Learners: start here.** Click **Fork** (not "Use this template") to make your own copy named `pwc-<your-learner-id>`, so `git merge upstream/dayN` works every morning, then read [docs/CAPSTONE_BLUEPRINT.md](docs/CAPSTONE_BLUEPRINT.md): the common blueprint for all 11 projects. Today's steps: [docs/DAY3_LAB.md](docs/DAY3_LAB.md) (Day 2: [docs/DAY2_LAB.md](docs/DAY2_LAB.md)).
 
 One starter for all 11 capstones. Python runs only the agent service; your MERN app (React + Express) owns the product.
 

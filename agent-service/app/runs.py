@@ -1,4 +1,5 @@
-"""In-memory run store for Day 2. Day 3 moves runs to LangGraph checkpoints in MongoDB."""
+"""Run registry. Day 3: the run's real state lives in LangGraph checkpoints (.data/checkpoints.db);
+this registry is a fast index and is rebuilt from the checkpoint after a restart (see main._get)."""
 import threading
 import uuid
 from datetime import datetime, timezone
@@ -24,3 +25,8 @@ def update(run_id: str, **fields):
     with _lock:
         _runs[run_id].update(fields)
         return _runs[run_id]
+
+
+def restore(run: dict):
+    with _lock:
+        _runs[run["run_id"]] = run

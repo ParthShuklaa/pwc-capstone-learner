@@ -65,10 +65,10 @@ def test_four_endpoints_contract():
     stream = client.get(f"/runs/{body['run_id']}/stream")
     assert "event: step" in stream.text and "event: done" in stream.text
     trace = client.get(f"/runs/{body['run_id']}/trace").json()
-    assert [s["name"] for s in trace["steps"]] == ["classify", "retrieve", "answer"]
+    assert trace["steps"]                       # Day 3: the steps are the agent's nodes (agent, tools, ...)
     approve = client.post(f"/runs/{body['run_id']}/approve",
                           json={"decision": "approve", "user_id": "u-manager", "role": "manager"})
-    assert approve.status_code == 409          # unlocks on Day 3
+    assert approve.status_code == 409          # Day 3: only a run waiting for approval can be approved
 
 
 def test_unknown_role_is_refused():

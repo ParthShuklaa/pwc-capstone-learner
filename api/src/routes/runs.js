@@ -6,6 +6,7 @@ const { requireAuth } = require('../middleware/auth');
 const { requireRole } = require('../middleware/rbac');
 const agent = require('../services/agent');
 const { audit } = require('../audit');
+const pending = require('../services/pending');
 
 const router = express.Router();
 
@@ -33,7 +34,7 @@ router.get('/:id/trace', requireAuth, async (req, res) => {
   }
 });
 
-// POST /api/runs/:id/approve  - managers only. On Day 2 the agent answers 409 (approvals unlock on Day 3).
+// POST /api/runs/:id/approve  - managers only (RBAC check #1). The agent checks the role again (check #2).
 const ApproveBody = z.object({ decision: z.enum(['approve', 'reject', 'edit']), edit: z.record(z.any()).optional() });
 router.post('/:id/approve', requireAuth, requireRole('manager'), async (req, res) => {
   const parsed = ApproveBody.safeParse(req.body);
@@ -41,6 +42,7 @@ router.post('/:id/approve', requireAuth, requireRole('manager'), async (req, res
   try {
     const { status, data } = await agent.approve(req.params.id, parsed.data.decision, req.user, parsed.data.edit);
     audit('approve_attempt', req.user, { run_id: req.params.id, decision: parsed.data.decision, status });
+    if (status === 200) pending.remove(req.params.id);
     return res.status(status).json(status === 200 ? data : { error: data.detail });
   } catch (err) {
     return res.status(502).json({ error: `Agent service unreachable: ${err.message}` });

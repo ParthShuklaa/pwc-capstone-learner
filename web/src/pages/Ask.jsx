@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { api, streamRun } from '../api.js';
 
-// Day 2: ask a question, see which model answered, tokens, cost, latency and each chain step.
+// Ask a question and see each step. Day 3: a run that wants the risky action waits for a manager.
 export default function Ask({ project }) {
   const [question, setQuestion] = useState('');
   const [result, setResult] = useState(null);
@@ -33,6 +33,11 @@ export default function Ask({ project }) {
 
       {result && (
         <div className="card">
+          {result.status === 'awaiting_approval' && (
+            <p className="badge warn" role="status">
+              Waiting for a manager: the agent wants to run <strong>{result.pending?.action}</strong>
+            </p>
+          )}
           <p className="answer">{result.answer}</p>
           <div className="badges">
             <span className={`badge ${result.route?.model_used}`}>Answered by {result.route?.model_used?.toUpperCase()} · {result.model}</span>
