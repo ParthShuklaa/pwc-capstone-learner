@@ -1,4 +1,4 @@
-# Capstone starter (Day 2)
+# Capstone starter (Day 3)
 
 > **Learners: start here.** Click **Fork** (not "Use this template") to make your own copy named `pwc-<your-learner-id>`, so `git merge upstream/dayN` works every morning, then read [docs/CAPSTONE_BLUEPRINT.md](docs/CAPSTONE_BLUEPRINT.md): the common blueprint for all 11 projects. Today's steps: [docs/DAY3_LAB.md](docs/DAY3_LAB.md) (Day 2: [docs/DAY2_LAB.md](docs/DAY2_LAB.md)).
 
@@ -47,7 +47,12 @@ Pick one folder in `projects/` and set `PROJECT=<id>` in `.env`. Your work lives
 | 5 | `day5` | Supervisor + 3 specialists, limits, deploy to Azure | arrives with the branch |
 | 6 | `day6` | Evidence and panel | arrives with the branch |
 
-Each morning: `git fetch && git merge origin/dayN`. Each evening by 5:00 pm: push and tag `dayN-submit`.
+Each morning, get the day's code (the `main` branch always has today's boilerplate):
+- **With git:** `git pull upstream main` (or `git fetch upstream && git merge upstream/dayN`)
+- **No git in the lab:** Code → Download ZIP from this repo, unzip, and copy it over your folder.
+  Keep your own `.env`, `projects/<your-id>/`, `docs/`, `reports/`, `ai-log/` and `progress/DAILY_LOG.md`.
+
+Each evening by 5:00 pm, share your progress as a zip (see below).
 
 ## Track your progress
 
@@ -56,6 +61,19 @@ python tools/check_progress.py --day 2
 ```
 
 It runs the same checks the evaluator runs at 5:25 pm and writes `progress/PROGRESS.md`. The React **Progress** page shows the same result.
+
+## Share today's progress (zip)
+
+1. Fill in today's section of `progress/DAILY_LOG.md` and `ai-log/day-N.md`.
+2. Run, from the repo's top folder with your `.venv` active:
+
+```bash
+python tools/make_submission.py --day 3 --learner L05      # CHANGE: today's day and your learner ID
+```
+
+3. Upload `submissions/pwc-<id>-<project>-dayN.zip` in the submission form by 5:00 pm.
+
+The script refreshes `progress/PROGRESS.md`, leaves out `.env`, `.venv`, `node_modules` and `.git`, warns about keys, and adds `SUBMISSION.txt`.
 
 ## Tests
 

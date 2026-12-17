@@ -8,3 +8,4 @@ venv/
 *.pyc
 progress/status.json
 agent-service/.data/
+submissions/

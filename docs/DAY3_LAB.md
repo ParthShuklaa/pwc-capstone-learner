@@ -32,7 +32,9 @@ git check-ignore .env                          # must print .env
 If you have no `upstream` remote yet:
 `git remote add upstream https://github.com/ParthShuklaa/pwc-capstone-learner.git`
 
-If the lab blocks GitHub: download the `day3` branch as a ZIP from the same repo, copy the files over your repo, and keep your own `projects/<id>/` and `docs/` folders.
+No git, or the lab blocks it: on https://github.com/ParthShuklaa/pwc-capstone-learner click **Code → Download ZIP** (`main` has today's code), unzip it and copy it over your folder.
+Keep your own `.env`, `projects/<your-id>/`, `docs/`, `reports/`, `ai-log/` and `progress/DAILY_LOG.md`.
+Check your project id in `.env`: `PROJECT=<your project id>` (L02 audit-evidence, L03 expense-policy, L04 vendor-onboarding, L05 it-service-desk, L06 contract-clause-risk, L07 hr-policy-leave, L08 cloud-cost, L09 regulatory-tracker, L10 sales-proposal, L11 incident-postmortem).
 
 Install the new Python packages:
 
@@ -166,12 +168,17 @@ The Progress page shows the same result.
 | 3 | Audit rows for every model call, tool call and decision |
 | 3 | Walkthrough: a line per node, tool-call JSON, kill-and-resume note |
 
-## Step 12 · Submit by 5:00 pm
+## Step 12 · Share your progress zip by 5:00 pm
+
+1. Fill in the Day 3 section of `progress/DAILY_LOG.md` and `ai-log/day-3.md`.
+2. Commit, if you use git: `git add -A && git commit -m "Day 3: domain tools, approval interrupt, RBAC, audit"`
+3. Make the zip (from the repo's top folder, `.venv` active):
 
 ```bash
-git add -A && git commit -m "Day 3: domain tools, approval interrupt, RBAC, audit"
-git tag day3-submit && git push && git push --tags
+python tools/make_submission.py --day 3 --learner L05      # CHANGE: your learner ID
 ```
+
+4. Upload `submissions/pwc-<id>-<project>-day3.zip` in the submission form. Fix any `!` warnings it prints first.
 
 Never commit `.env` or anything under `agent-service/.data/`.
 
