@@ -75,6 +75,8 @@ git tag day3-submit && git push origin main --tags        # CHANGE: dayN-submit
 
 The evaluator reads every fork named `pwc-l0X` at 5:15 pm, so all your days build up in one history.
 
+**Your progress PR (open once):** on your fork click **Contribute → Open pull request** into this repo's `main`, title it `L05 · it-service-desk` (your ID and project), and keep it open all week. Each push updates it, CI runs your day checks, and the run summary shows your score. Never merge it.
+
 **Lab blocks `git push`?** Make a zip instead and upload it in the form, then push when you can:
 
 ```bash

@@ -1,12 +1,16 @@
 name: ci
 on: [push, pull_request]
 
+# PROJECT comes from the PR title ("L05 · it-service-desk") or the fork name (pwc-l05); see tools/ci_project.py
+
 jobs:
   agent-service:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: agent-service } }
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/ci_project.py >> "$GITHUB_ENV"
+        working-directory: .
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
@@ -18,6 +22,8 @@ jobs:
     defaults: { run: { working-directory: api } }
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/ci_project.py >> "$GITHUB_ENV"
+        working-directory: .
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: npm ci
@@ -28,6 +34,8 @@ jobs:
     defaults: { run: { working-directory: web } }
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/ci_project.py >> "$GITHUB_ENV"
+        working-directory: .
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: npm ci
@@ -39,14 +47,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/ci_project.py >> "$GITHUB_ENV"
+        working-directory: .
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: pip install -r agent-service/requirements.txt
       - run: (cd api && npm ci) && (cd web && npm ci)
-      - run: python tools/check_progress.py
+      - name: Day checks (same as python tools/check_progress.py)
+        run: python tools/check_progress.py
         env: { MODE: mock }
+      - name: Show the score on the run and PR summary
+        if: always()
+        run: |
+          { echo "**Learner project:** \`$PROJECT\` · ${{ github.event.pull_request.title || github.repository }}"; echo; cat progress/PROGRESS.md; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: progress, path: progress/PROGRESS.md }
 # Day 4 adds an evaluation job here that fails the build when the score is below eval.pass_threshold.

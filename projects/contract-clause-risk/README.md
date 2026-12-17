@@ -23,7 +23,8 @@ Work only in **this folder** plus `docs/`, `reports/`, `ai-log/` and `progress/D
    git remote add upstream https://github.com/ParthShuklaa/pwc-capstone-learner.git
    ```
 3. Copy `.env.example` to `.env` and set `PROJECT=contract-clause-risk`. Never commit `.env` (`git check-ignore .env` must print `.env`).
-4. Post your fork's link in the common chat once. The same link works all week.
+4. Open your progress PR once: on your fork click **Contribute → Open pull request** (into `ParthShuklaa/pwc-capstone-learner` `main`), title it `L06 · contract-clause-risk`, and keep it open all week. Every push updates it. Never merge it.
+5. Post your fork's link in the common chat once. The same link works all week.
 
 Already working from a zip? Fork as above, then copy your own files (this folder, `docs/`, `reports/`, `ai-log/`, `progress/DAILY_LOG.md`) into the clone and commit them.
 
@@ -47,7 +48,7 @@ git tag day3-submit                             # CHANGE: dayN-submit
 git push origin main --tags
 ```
 
-Fill in today's section of `progress/DAILY_LOG.md` and `ai-log/day-3.md` before you commit. The evaluator reads your fork at 5:15 pm.
+Fill in today's section of `progress/DAILY_LOG.md` and `ai-log/day-3.md` before you commit. The evaluator reads your fork at 5:15 pm, and your open PR shows your day score in the "ci" check summary.
 **Lab blocks git push?** Run `python tools/make_submission.py --day 3 --learner L06` and upload the zip instead, then push when you can.
 
 ## What you change in this folder, day by day
