@@ -52,7 +52,7 @@ Each morning, get the day's code (the `main` branch always has today's boilerpla
 - **No git in the lab:** Code → Download ZIP from this repo, unzip, and copy it over your folder.
   Keep your own `.env`, `projects/<your-id>/`, `docs/`, `reports/`, `ai-log/` and `progress/DAILY_LOG.md`.
 
-Each evening by 5:00 pm, share your progress as a zip (see below).
+Each evening by 5:00 pm, commit, tag `dayN-submit` and push to your fork (see below). **Your project's own guide:** `projects/<your-id>/README.md`.
 
 ## Track your progress
 
@@ -62,18 +62,26 @@ python tools/check_progress.py --day 2
 
 It runs the same checks the evaluator runs at 5:25 pm and writes `progress/PROGRESS.md`. The React **Progress** page shows the same result.
 
-## Share today's progress (zip)
+## Share today's progress (push to your fork)
 
 1. Fill in today's section of `progress/DAILY_LOG.md` and `ai-log/day-N.md`.
-2. Run, from the repo's top folder with your `.venv` active:
+2. Commit, tag and push (from the repo's top folder):
 
 ```bash
-python tools/make_submission.py --day 3 --learner L05      # CHANGE: today's day and your learner ID
+python tools/check_progress.py --day 3                   # CHANGE: today's day
+git add -A && git commit -m "Day 3: domain tools, approval interrupt, RBAC, audit"
+git tag day3-submit && git push origin main --tags        # CHANGE: dayN-submit
 ```
 
-3. Upload `submissions/pwc-<id>-<project>-dayN.zip` in the submission form by 5:00 pm.
+The evaluator reads every fork named `pwc-l0X` at 5:15 pm, so all your days build up in one history.
 
-The script refreshes `progress/PROGRESS.md`, leaves out `.env`, `.venv`, `node_modules` and `.git`, warns about keys, and adds `SUBMISSION.txt`.
+**Lab blocks `git push`?** Make a zip instead and upload it in the form, then push when you can:
+
+```bash
+python tools/make_submission.py --day 3 --learner L05    # CHANGE: today's day and your learner ID
+```
+
+It refreshes `progress/PROGRESS.md`, leaves out `.env`, `.venv`, `node_modules` and `.git`, warns about keys, and adds `SUBMISSION.txt`.
 
 ## Tests
 

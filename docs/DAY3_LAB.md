@@ -168,17 +168,19 @@ The Progress page shows the same result.
 | 3 | Audit rows for every model call, tool call and decision |
 | 3 | Walkthrough: a line per node, tool-call JSON, kill-and-resume note |
 
-## Step 12 · Share your progress zip by 5:00 pm
+## Step 12 · Push your progress by 5:00 pm
 
 1. Fill in the Day 3 section of `progress/DAILY_LOG.md` and `ai-log/day-3.md`.
-2. Commit, if you use git: `git add -A && git commit -m "Day 3: domain tools, approval interrupt, RBAC, audit"`
-3. Make the zip (from the repo's top folder, `.venv` active):
+2. Commit, tag and push to your fork (`pwc-<your-id>`):
 
 ```bash
-python tools/make_submission.py --day 3 --learner L05      # CHANGE: your learner ID
+git add -A && git commit -m "Day 3: domain tools, approval interrupt, RBAC, audit"
+git tag day3-submit && git push origin main --tags
 ```
 
-4. Upload `submissions/pwc-<id>-<project>-day3.zip` in the submission form. Fix any `!` warnings it prints first.
+No fork yet? Follow "Set up your repo" in `projects/<your-id>/README.md` first.
+
+**Lab blocks `git push`?** Run `python tools/make_submission.py --day 3 --learner L05` (your own ID), fix any `!` warnings, and upload `submissions/pwc-<id>-<project>-day3.zip` in the form.
 
 Never commit `.env` or anything under `agent-service/.data/`.
 
