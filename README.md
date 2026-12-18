@@ -39,18 +39,23 @@ Pick one folder in `projects/` and set `PROJECT=<id>` in `.env`. Your work lives
 
 ## Day by day
 
-| Day | Branch | You build | Guide |
+| Day | Reference branch / learner workspace | You build | Guide |
 | --- | --- | --- | --- |
-| 2 | `day2` | SLM vs LLM comparison, router threshold, decision note | [docs/DAY2_LAB.md](docs/DAY2_LAB.md) |
-| 3 | `day3` | Domain tools, approval before the risky action, RBAC, audit | [docs/DAY3_LAB.md](docs/DAY3_LAB.md) |
-| 4 | `day4` | Tracing, 20 golden cases, CI gate, guardrails | arrives with the branch |
-| 5 | `day5` | Supervisor + 3 specialists, limits, deploy to Azure | arrives with the branch |
-| 6 | `day6` | Evidence and panel | arrives with the branch |
+| 2 | `day2` | SLM vs LLM comparison, router threshold, decision note | [DAY2_LAB.md](docs/DAY2_LAB.md) |
+| 3 | `day3` | Project-specific domain tools, approval interrupt, RBAC, audit and checkpoint | [DAY3_LAB.md](docs/DAY3_LAB.md) |
+| 4 | Existing Nuvepro learner branch | End-to-end tracing, 20+ domain golden cases (including 3+ injection cases), CI gate (80% or higher and zero critical failures), guardrails | [Day 4 lab](https://github.com/ParthShuklaa/pwc-ai-pilot-sessions/blob/main/day-04-tracing-evaluation-guardrails/DAY4_LAB.md) · [Submission steps](https://github.com/ParthShuklaa/pwc-ai-pilot-sessions/blob/main/day-04-tracing-evaluation-guardrails/SUBMISSION_STEPS.md) |
+| 5 | `day5` (resource reference) | Supervisor + 3 specialists, per-agent permissions, turn/token limits, failure handling, React specialist steps, Azure deployment and rollback evidence (or documented access blocker) | [DAY5_LAB.md](https://github.com/ParthShuklaa/pwc-capstone-learner/blob/day5/docs/DAY5_LAB.md) · [10-item activity](https://github.com/ParthShuklaa/pwc-capstone-learner/blob/day5/activities/day5/ACTIVITY.md) |
+| 6 | `day5` (panel guide); submit your own learner branch | Individual capstone demo, architecture, security, evaluation, deployment evidence and technical defence | [DAY6_PANEL.md](https://github.com/ParthShuklaa/pwc-capstone-learner/blob/day5/docs/DAY6_PANEL.md) |
 
-Each morning, get the day's code (the `main` branch always has today's boilerplate):
-- **With git:** on your branch, `git pull origin main`
-- **No git in the lab:** Code → Download ZIP from this repo, unzip, and copy it over your folder.
-  Keep your own `.env`, `projects/<your-id>/`, `docs/`, `reports/`, `ai-log/` and `progress/DAILY_LOG.md`.
+**Day 5:** Saturday, 19 December 2026. **Day 6:** Monday, 21 December 2026 (individual capstone presentations; final schedule subject to programme confirmation).
+
+### Getting the day's resources safely
+
+- Continue on your **assigned Nuvepro learner branch** with your existing capstone. This repository's `main` is the Day 3 starter baseline, not the latest daily lab code.
+- For Day 4, follow the [Day 4 learning pack](https://github.com/ParthShuklaa/pwc-ai-pilot-sessions/blob/main/day-04-tracing-evaluation-guardrails/README.md) and preserve completed lab changes. There is no separate `day4` reference branch here.
+- For Day 5, follow [DAY5_LAB.md](https://github.com/ParthShuklaa/pwc-capstone-learner/blob/day5/docs/DAY5_LAB.md) to fetch only the new activity, guide and readiness-check files from `day5`. It is a resource branch, not a replacement application. Do not merge it wholesale or blindly pull this repo's `main`.
+- For Day 6, use the panel guide from `day5`; no separate `day6` branch is needed. Keep the exact commit SHA of your final submission.
+- If Git is unavailable, download the relevant resource pack and copy only the required new files. Preserve learner-specific code, logs, evidence, configuration and uncommitted changes. Never commit `.env` or credentials.
 
 Each evening by 5:00 pm, commit, tag `dayN-submit` and push to your fork (see below). **Your project's own guide:** `projects/<your-id>/README.md`.
 
