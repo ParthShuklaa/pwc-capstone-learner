@@ -28,7 +28,7 @@ PILOT_DAYS = {"2026-12-15": 1, "2026-12-16": 2, "2026-12-17": 3, "2026-12-18": 4
 PROJECTS = {  # learner -> project, same as projects/<id>/README.md
     "l02": "audit-evidence", "l03": "expense-policy", "l04": "vendor-onboarding", "l05": "it-service-desk",
     "l06": "contract-clause-risk", "l07": "hr-policy-leave", "l08": "cloud-cost", "l09": "regulatory-tracker",
-    "l10": "sales-proposal", "l11": "incident-postmortem",
+    "l10": "sales-proposal", "l11": "incident-postmortem", "l12": "data-privacy-governance",
 }
 
 
