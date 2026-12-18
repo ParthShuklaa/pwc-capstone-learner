@@ -1,0 +1,25 @@
+# Training-only synthetic project. Match the shared project loader contract.
+id: data-privacy-governance
+name: Data Privacy and Access Governance Agent
+summary: Reviews synthetic data-sharing requests against a fictional governance playbook and requests manager approval before recording an eligible decision.
+roles:
+  analyst:
+    title: Data governance analyst
+    can: [ask, run_check, view_trace]
+  manager:
+    title: Data governance manager
+    can: [ask, run_check, view_trace, approve]
+labels:
+  sharing_review: ["sharing", "request", "classification", "recipient", "dataset", "minimization", "dsr"]
+  governance_policy: ["policy", "playbook", "retention", "restricted", "confidential", "authorization", "public"]
+  other: []
+router:
+  confidence_threshold: 0.75 # CHANGE after Day 2 comparison
+risky_action: approve_data_sharing
+tools: [search_governance_policy, get_sharing_request, assess_sharing_risk, approve_data_sharing]
+pii_fields: ["requester_email", "recipient_email", "employee_id", "customer_email", "user_ip"]
+limits:
+  max_turns: 8 # CHANGE after Day 5 budget experiments
+  token_budget: 20000
+eval:
+  pass_threshold: 0.8
