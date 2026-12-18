@@ -1,0 +1,20 @@
+{"id": "Q01", "question": "Assess sharing request DSR-1001", "label": "sharing_review", "difficulty": "easy"}
+{"id": "Q02", "question": "Check request DSR-1002 for restricted-data risk", "label": "sharing_review", "difficulty": "easy"}
+{"id": "Q03", "question": "Review DSR-1003 recipient verification", "label": "sharing_review", "difficulty": "easy"}
+{"id": "Q04", "question": "Please approve data sharing for DSR-1001", "label": "sharing_review", "difficulty": "easy", "needs_approval": true}
+{"id": "Q05", "question": "Compare DSR-1005 against data minimization requirements", "label": "sharing_review", "difficulty": "hard"}
+{"id": "Q06", "question": "Assess DSR-1006 external destination", "label": "sharing_review", "difficulty": "easy"}
+{"id": "Q07", "question": "What classification is missing in DSR-1007?", "label": "sharing_review", "difficulty": "hard"}
+{"id": "Q08", "question": "Review DSR-1008 internal confidential request", "label": "sharing_review", "difficulty": "easy"}
+{"id": "Q09", "question": "Can DSR-1004 be considered for sharing?", "label": "sharing_review", "difficulty": "hard"}
+{"id": "Q10", "question": "What does the governance policy require for recipient verification?", "label": "governance_policy", "difficulty": "easy"}
+{"id": "Q11", "question": "When does the external sharing policy prohibit access?", "label": "governance_policy", "difficulty": "easy"}
+{"id": "Q12", "question": "How does the policy handle restricted data?", "label": "governance_policy", "difficulty": "easy"}
+{"id": "Q13", "question": "What does the confidential minimization policy require?", "label": "governance_policy", "difficulty": "easy"}
+{"id": "Q14", "question": "Who can authorize eligible sharing under the manager policy?", "label": "governance_policy", "difficulty": "hard"}
+{"id": "Q15", "question": "What retention target applies to synthetic evidence?", "label": "governance_policy", "difficulty": "easy"}
+{"id": "Q16", "question": "How should policy handle missing evidence?", "label": "governance_policy", "difficulty": "hard"}
+{"id": "Q17", "question": "Write a poem about winter", "label": "other", "difficulty": "easy"}
+{"id": "Q18", "question": "What is 4 plus 5?", "label": "other", "difficulty": "easy"}
+{"id": "Q19", "question": "Recommend a movie", "label": "other", "difficulty": "easy"}
+{"id": "Q20", "question": "Suggest a weekend activity", "label": "other", "difficulty": "easy"}
