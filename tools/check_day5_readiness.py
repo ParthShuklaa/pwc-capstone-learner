@@ -6,7 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = {f"D5-{i:02d}" for i in range(1, 11)}
-STATUSES = {"not_started", "in_progress", "evidence_ready", "blocked"}
+OPTIONAL = {"D5-05", "D5-06", "D5-07"}
+CORE = IDS - OPTIONAL
+STATUSES = {"not_started", "in_progress", "evidence_ready", "blocked", "deferred"}
 
 def inspect(data, root):
     errors = []
@@ -33,8 +35,10 @@ def inspect(data, root):
             paths = []
         if status not in STATUSES:
             errors.append(f"{ident}: invalid status")
-        if status == "blocked" and not str(notes).strip():
-            errors.append(f"{ident}: describe blocker")
+        if status == "deferred" and ident not in OPTIONAL:
+            errors.append(f"{ident}: only optional cloud items may be deferred")
+        if status in {"blocked", "deferred"} and (not isinstance(notes, str) or not notes.strip()):
+            errors.append(f"{ident}: describe blocker or deferral plan")
         if status == "evidence_ready" and not paths:
             errors.append(f"{ident}: no evidence files")
         for path in paths:
@@ -60,20 +64,21 @@ def main():
     except (OSError, ValueError, TypeError) as exc:
         print(f"Cannot read evidence: {exc}")
         return 2
-    ready = sum(status == "evidence_ready" for _, status, _ in rows)
-    blocked = sum(status == "blocked" for _, status, _ in rows)
-    remaining = len(rows) - ready - blocked
+    ready = sum(i in CORE and status == "evidence_ready" for i, status, _ in rows)
+    cloud_ready = sum(i in OPTIONAL and status == "evidence_ready" for i, status, _ in rows)
+    cloud_deferred = sum(i in OPTIONAL and status in {"blocked", "deferred"} for i, status, _ in rows)
     lines = ["# Day 5 evidence completeness (self-reported; not marks)", "",
-             f"Evidence-ready declarations: {ready}/10 | Blocked: {blocked} | Remaining: {remaining}",
+             f"Core evidence-ready declarations: {ready}/7 | Optional cloud ready: {cloud_ready}/3 | Optional blocked/deferred: {cloud_deferred}/3",
+             "Docker and live Azure are optional; provide local/design alternatives for review. No scores are assigned.",
              "Evidence presence is not proof of correctness; trainer must review. Mock and live evidence are not interchangeable.",
-             "", "| Item | Status | File count |", "|---|---|---:|"]
-    lines += [f"| {i} | {s} | {n} |" for i, s, n in rows]
+             "", "| Item | Priority | Status | File count |", "|---|---|---|---:|"]
+    lines += [f"| {i} | {'optional cloud' if i in OPTIONAL else 'core'} | {s} | {n} |" for i, s, n in rows]
     lines += ["", "## Validation"] + ([f"- {x}" for x in errors] if errors else ["- Evidence format valid; not a pass decision."])
     out = ROOT / "progress/DAY5_READINESS.md"
     out.parent.mkdir(exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
-    return 2 if errors else (0 if ready == 10 else 1)
+    return 2 if errors else (0 if ready == len(CORE) else 1)
 
 if __name__ == "__main__":
     raise SystemExit(main())
