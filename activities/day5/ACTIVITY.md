@@ -1,17 +1,19 @@
-# Day 5 activity | 10 evidence items
-Use the existing domain project, not the invoice fixture. Add app-specific tests, documents and sanitized run evidence. Complete one JSON item per row; status: not_started / in_progress / evidence_ready / blocked. Evidence_ready means a reviewer can inspect a file, not that it has passed evaluation.
+# Day 5 activity | 7 core + 3 optional cloud checkpoints
+Use your existing assigned domain project, not the invoice fixture. Docker and live Azure are optional today (19 Dec); show on Monday if feasible, otherwise document the blocker and demonstrate locally. Do not spend more than 10 minutes on provisioning.
+Complete all ten JSON records. Core: not_started / in_progress / evidence_ready / blocked. Optional cloud: the same statuses plus deferred (give reason or Monday plan). Evidence_ready means a reviewer can inspect the file, not that it passes.
 
-| ID | Activity aligned to PTC | Evidence to capture |
-|---|---|---|
-| D5-01 | Supervisor routes to three specialists | Graph plus trace of each delegated node |
-| D5-02 | Retriever cannot invoke write tool | Denial test and audit, permissions mapping |
-| D5-03 | Turn limit stops loop | Actual app loop test and termination evidence |
-| D5-04 | Token budget stops long run | Actual app budget test, separate measured/simulated units |
-| D5-05 | Live health returns 200 | Approved URL and dated sanitized response; if restricted record blocker |
-| D5-06 | Key Vault and no secrets | Redacted reference/secret scan, never secret value |
-| D5-07 | Managed identity | Redacted identity/config and access verification or blocker |
-| D5-08 | Per-agent permission table | docs/permissions.md, human approval path |
-| D5-09 | React shows specialist steps | UI evidence tied to run ID |
-| D5-10 | Rollback documented | docs/rollback.md and actual result if permitted |
+| ID | Priority | Activity | Evidence to capture |
+|---|---|---|---|
+| D5-01 | Core | Supervisor routes to three specialists | Graph plus actual app trace of each delegated node |
+| D5-02 | Core | Retriever cannot invoke write tool | Denial test, audit and permissions mapping |
+| D5-03 | Core | Turn limit stops loop | Actual app loop test and termination evidence |
+| D5-04 | Core | Token budget stops long run | Actual app budget test; label measured/simulated units |
+| D5-05 | Optional cloud | Live Azure health | Dated sanitized response; otherwise deferred/blocked with reason |
+| D5-06 | Optional cloud | Key Vault reference | Redacted reference only; otherwise deferred/blocked |
+| D5-07 | Optional cloud | Managed identity | Redacted configuration and verification; otherwise deferred/blocked |
+| D5-08 | Core | Per-agent permissions, approval and secret hygiene | docs/permissions.md, human approval path, no tracked secrets, sanitized secret scan |
+| D5-09 | Core | Running domain app and specialist steps | Local UI/API run, health or equivalent smoke proof, correlated run ID |
+| D5-10 | Core | Rollback documented | docs/rollback.md; local rollback/recovery plan, execution only if permitted |
 
-Use evidence links as relative repo file paths only; keep private identifying details in approved lab channels. Record mode mock/live and blockers. Day 4 continuity: reuse golden cases, trace, CI gate and guard tests, run on actual app. Do not overwrite existing Day 4 work.
+For the assessment's cloud-related checks, submit local app health/smoke proof (05), secret hygiene plus Key Vault reference design (06), and least-privilege managed identity/RBAC design (07) when cloud is unavailable. These are reviewer-assessed alternatives, not cloud deployment claims or automatic marks. Put these alternatives in notes/evidence even if cloud status is deferred/blocked. Docker is not required for any core checkpoint.
+Reuse Day 4 golden cases, trace, CI gate and guard tests; run on your actual app. Include one-page SLM/LLM decision note. Record mock/live/mixed, exact branch and commit SHA, known gaps and blockers. Evidence paths must be relative repository paths; never commit secrets, raw client data or confidential logs. Do not overwrite Day 4 work.
