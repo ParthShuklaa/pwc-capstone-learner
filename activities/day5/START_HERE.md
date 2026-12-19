@@ -3,6 +3,8 @@
 The reference repo uses React → Express (JWT, RBAC, audit) → Python agent service. Keep your assigned project folder, existing contract and Day 1–4 evidence. The six small runnable scripts are isolated synthetic examples, not a drop-in replacement or official evaluator. No real client data, secrets or live business write actions.
 ### 330-minute instructional plan
 15 remediation; 40 multi-agent patterns (D01); 20 permissions (D02); 30 failure/limits (D04); 35 Azure deployment (D03); 165 guided implementation; 25 capstone prep. Optional D05/D06 only within lab time if the core is complete; no additional mandatory scope. Day 2 already covered core AI, model choice, training and vLLM. Day 3 covered tool schemas and approval. Day 4 artifacts exist; reuse traces, golden sets and guards.
+### Google Colab (recommended for D01, D02, D04; optional D05, D06)
+[Launch all five notebooks](colab/README.md). Run all default cells in a CPU runtime; use the Azure Nuvepro guide for D03. Local default Python cells passed; cloud and optional dependency cells are unverified.
 ### Run in Python 3.12
 Unzip, cd demo, run python d01_supervisor.py, python d02_governance.py, python d03_health.py, python d04_failure_eval.py, python d05_model_choice.py, python d06_provider.py. Run python d04_failure_eval.py --broken; exit 1 is expected. All six default runs use no cloud credentials. Optional: pip install -r requirements-optional.txt in an isolated venv, then python langgraph_extension.py (actual graph, synthetic nodes). This extension has not been installed/tested here. For cloud runs follow AZURE_NUVEPRO.md.
 ### Transfer to your existing app in 165 min
