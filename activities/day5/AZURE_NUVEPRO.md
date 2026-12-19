@@ -1,5 +1,6 @@
 # Azure Nuvepro lab: deploy, verify, diagnose, roll back
 All cloud resources and permissions are UNVERIFIED. Do not create resources outside approved lab scope, enable public ingress for agent services, or use client data. Trainer must confirm region, model quota, app environment, ACR, Key Vault, managed identity and Application Insights access; use pre-provisioned resources. Do not grant yourself permissions.
+Docker and live Azure execution are optional for Saturday; demonstrate Monday only if access allows. Local capstone app execution and reviewer-assessed design equivalents are required. Stop provisioning after 10 minutes.
 ## Preflight (before class)
 az account show --query '{name:name,tenant:tenantId}' -o table
 az group list -o table
@@ -22,7 +23,7 @@ traces | where timestamp > ago(30m) | project timestamp, operation_Id, severityL
 dependencies | where timestamp > ago(30m) | summarize calls=count(), p95=percentile(duration,95), failures=countif(success==false) by name
 For workspace schema use AppTraces/AppDependencies and matching column names; do not store raw prompts, tool arguments containing PII, or credentials.
 ## Fallback
-If Azure blocked, do D03 local health test; show portal with trainer's approved lab only. Capture error code and ticket, not secrets. No claims of cloud deployment if unavailable. Do not spend >10 minutes provisioning in class.
+If Docker or Azure is blocked, run `python d03_health.py` from the demo folder (no Docker required) to understand health checks. Separately run your actual domain application locally and capture health/smoke evidence, sanitized secret scan, Key Vault reference design, managed identity/RBAC plan and rollback plan; show portal with trainer's approved lab only. Capture sanitized error code and ticket if available, not secrets. No claims of cloud deployment if unavailable. Do not spend >10 minutes provisioning in class.
 ## References (verify in portal/version before executing)
 https://learn.microsoft.com/en-us/azure/container-apps/manage-secrets
 https://learn.microsoft.com/en-us/azure/container-apps/health-probes
