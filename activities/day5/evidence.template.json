@@ -5,15 +5,75 @@
   "baseline_sha": "",
   "mode": "mock",
   "items": [
-    {"id":"D5-01","status":"not_started","evidence":[],"notes":""},
-    {"id":"D5-02","status":"not_started","evidence":[],"notes":""},
-    {"id":"D5-03","status":"not_started","evidence":[],"notes":""},
-    {"id":"D5-04","status":"not_started","evidence":[],"notes":""},
-    {"id":"D5-05","status":"not_started","evidence":[],"notes":""},
-    {"id":"D5-06","status":"not_started","evidence":[],"notes":""},
-    {"id":"D5-07","status":"not_started","evidence":[],"notes":""},
-    {"id":"D5-08","status":"not_started","evidence":[],"notes":""},
-    {"id":"D5-09","status":"not_started","evidence":[],"notes":""},
-    {"id":"D5-10","status":"not_started","evidence":[],"notes":""}
+    {
+      "id": "D5-01",
+      "status": "not_started",
+      "evidence": [],
+      "notes": "",
+      "priority": "core"
+    },
+    {
+      "id": "D5-02",
+      "status": "not_started",
+      "evidence": [],
+      "notes": "",
+      "priority": "core"
+    },
+    {
+      "id": "D5-03",
+      "status": "not_started",
+      "evidence": [],
+      "notes": "",
+      "priority": "core"
+    },
+    {
+      "id": "D5-04",
+      "status": "not_started",
+      "evidence": [],
+      "notes": "",
+      "priority": "core"
+    },
+    {
+      "id": "D5-05",
+      "status": "not_started",
+      "evidence": [],
+      "notes": "",
+      "priority": "optional_cloud"
+    },
+    {
+      "id": "D5-06",
+      "status": "not_started",
+      "evidence": [],
+      "notes": "",
+      "priority": "optional_cloud"
+    },
+    {
+      "id": "D5-07",
+      "status": "not_started",
+      "evidence": [],
+      "notes": "",
+      "priority": "optional_cloud"
+    },
+    {
+      "id": "D5-08",
+      "status": "not_started",
+      "evidence": [],
+      "notes": "",
+      "priority": "core"
+    },
+    {
+      "id": "D5-09",
+      "status": "not_started",
+      "evidence": [],
+      "notes": "",
+      "priority": "core"
+    },
+    {
+      "id": "D5-10",
+      "status": "not_started",
+      "evidence": [],
+      "notes": "",
+      "priority": "core"
+    }
   ]
 }
